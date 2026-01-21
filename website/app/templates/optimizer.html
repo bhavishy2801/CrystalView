@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G-Vector Optimizer - EMCD Suite</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="/" class="logo">⚛️ EMCD Suite</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/calculator">Calculator</a></li>
+                <li><a href="/optimizer">Optimizer</a></li>
+                <li><a href="/properties">TEM Properties</a></li>
+                <li><a href="/documentation">Docs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="panel-header">
+            <h2>⚡ G-Vector Optimization</h2>
+            <p>Optimize G(hkl) vectors for maximum EMCD signal intensity</p>
+        </div>
+
+        <div class="card">
+            <div id="alertContainer"></div>
+
+            <form id="optimizeForm" onsubmit="optimizeGVector(event)">
+                <h3>Crystal Parameters</h3>
+                
+                <div class="input-group">
+                    <div class="form-group">
+                        <label for="optA">Lattice Parameter a (nm)</label>
+                        <input type="number" id="optA" step="0.001" value="2.867" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="optB">Lattice Parameter b (nm)</label>
+                        <input type="number" id="optB" step="0.001" value="2.867" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="optC">Lattice Parameter c (nm)</label>
+                        <input type="number" id="optC" step="0.001" value="2.867" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="form-group">
+                        <label for="optAlpha">Alpha (°)</label>
+                        <input type="number" id="optAlpha" step="0.1" value="90" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="optBeta">Beta (°)</label>
+                        <input type="number" id="optBeta" step="0.1" value="90" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="optGamma">Gamma (°)</label>
+                        <input type="number" id="optGamma" step="0.1" value="90" required>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 2rem;">Beam & Optimization Parameters</h3>
+
+                <div class="input-group">
+                    <div class="form-group">
+                        <label for="optVoltage">Acceleration Voltage (kV)</label>
+                        <select id="optVoltage" required>
+                            <option value="60">60 kV</option>
+                            <option value="100" selected>100 kV</option>
+                            <option value="200">200 kV</option>
+                            <option value="300">300 kV</option>
+                            <option value="1000">1000 kV</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="optGRange">G-Vector Search Range</label>
+                        <input type="number" id="optGRange" min="1" max="10" value="3" required>
+                        <small class="text-muted">Search from -G to +G</small>
+                    </div>
+                </div>
+
+                <button type="submit" id="optimizeBtn" class="btn btn-success btn-block">🚀 Optimize G-Vectors</button>
+            </form>
+
+            <!-- Results Section -->
+            <div id="optimizeResults" class="hidden" style="margin-top: 3rem;">
+                <h3>🎯 Optimization Results</h3>
+                <p class="text-muted mb-3">Top 10 optimal G-vectors for EMCD experiments</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>(h,k,l)</th>
+                            <th>D-Spacing (Å)</th>
+                            <th>G-Magnitude (Å⁻¹)</th>
+                            <th>Signal Intensity</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTable">
+                    </tbody>
+                </table>
+
+                <div style="margin-top: 2rem;">
+                    <button onclick="exportResults()" class="btn btn-primary">📥 Export Results</button>
+                    <button onclick="resetOptimizer()" class="btn btn-secondary">🔄 Clear Results</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 EMCD Web Application</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/optimizer.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMCD GUI - Electron Microscopy Circular Dichroism</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+        }
+        
+        .layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            min-height: 500px;
+        }
+        
+        /* LEFT SIDEBAR */
+        .sidebar {
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .sidebar-logo {
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding: 10px;
+        }
+        
+        .sidebar-title {
+            color: #3b82f6;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            padding: 0 10px;
+        }
+        
+        .sidebar-title:first-of-type {
+            margin-top: 0;
+        }
+        
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .sidebar-item:hover {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+        }
+        
+        .sidebar-item.active {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .sidebar-icon {
+            font-size: 16px;
+        }
+        
+        /* RIGHT CONTENT */
+        .content {
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 36px;
+            color: #1e293b;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            margin: 0;
+            color: #64748b;
+            font-size: 16px;
+        }
+        
+        .menu-grid {
+            display: grid;
+            gap: 20px;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .menu-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .menu-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.15);
+            transform: translateY(-4px);
+        }
+        
+        .menu-icon {
+            font-size: 56px;
+            margin-bottom: 15px;
+        }
+        
+        .menu-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+        
+        .menu-desc {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .action-button {
+            display: inline-block;
+            padding: 12px 32px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .action-button:hover {
+            background: #2563eb;
+            transform: scale(1.05);
+        }
+        
+        .action-button:active {
+            transform: scale(0.98);
+        }
+        
+        @media (max-width: 768px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                flex-direction: row;
+                flex-wrap: wrap;
+                padding: 15px;
+                gap: 0;
+            }
+            
+            .sidebar-logo {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .sidebar-title {
+                display: none;
+            }
+            
+            .sidebar-item {
+                flex: 1 1 auto;
+                min-width: 120px;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .menu-grid {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="layout">
+            <!-- LEFT SIDEBAR -->
+            <div class="sidebar">
+                <div class="sidebar-logo">⚛️ EMCD Suite</div>
+                
+                <div class="sidebar-title">Main</div>
+                <a href="/" class="sidebar-item active">
+                    <span class="sidebar-icon">🏠</span>
+                    <span>Home</span>
+                </a>
+                
+                <div class="sidebar-title">Calculations</div>
+                <a href="/g-optimizer" class="sidebar-item">
+                    <span class="sidebar-icon">🔍</span>
+                    <span>G Optimization</span>
+                </a>
+                
+                <div class="sidebar-title">Utilities</div>
+                <a href="/file-browser" class="sidebar-item">
+                    <span class="sidebar-icon">📁</span>
+                    <span>File Browser</span>
+                </a>
+            </div>
+            
+            <!-- RIGHT CONTENT -->
+            <div class="content">
+                <div class="header">
+                    <h1>🔬 EMCD Calculations</h1>
+                    <p>Electron Microscopy Circular Dichroism Analysis</p>
+                </div>
+                
+                <div class="menu-grid">
+                    <a href="/g-optimizer" style="text-decoration: none; color: inherit;">
+                        <div class="menu-card">
+                            <div class="menu-icon">🎯</div>
+                            <div class="menu-title">Optimize G (hkl)</div>
+                            <div class="menu-desc">Find optimal diffraction G(hkl) for maximum EMCD signal</div>
+                            <button class="action-button" onclick="window.location.href='/g-optimizer'">Start</button>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

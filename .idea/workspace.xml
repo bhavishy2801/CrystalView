@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="e884abf6-0b05-475f-a8b4-b746c79d26ff" name="Default" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="FindInProjectRecents">
+    <findStrings>
+      <find>0.99981</find>
+      <find>0.999816473841</find>
+      <find>0.9997</find>
+      <find>e-</find>
+      <find>On_Button</find>
+      <find>Only_File_Name</find>
+      <find>se</find>
+      <find>self</find>
+      <find>self.</find>
+      <find>term2</find>
+      <find>r</find>
+      <find>Inst_ai_bi</find>
+      <find>Title_text_ctrl</find>
+      <find>Atom_text</find>
+      <find>print</find>
+      <find>TEM.png</find>
+    </findStrings>
+    <replaceStrings>
+      <replace>On_Hide_Button</replace>
+      <replace>self.Only_File_Name</replace>
+      <replace>self.r</replace>
+      <replace>Inst_Labato</replace>
+      <replace>self.Title_text_ctrl</replace>
+      <replace>TEM.jpg</replace>
+    </replaceStrings>
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Lobato_Constants/Lobato_parameter.py" root0="SKIP_INSPECTION" />
+    <setting file="file://$PROJECT_DIR$/TEM_Properties/Tem_properties.py" root0="SKIP_INSPECTION" />
+    <setting file="file://$PROJECT_DIR$/G_Optimization/Generate_Template.py" root0="SKIP_INSPECTION" />
+    <setting file="file://$PROJECT_DIR$/G_Optimization/Result_grid_Template.py" root0="SKIP_INSPECTION" />
+    <setting file="file://$PROJECT_DIR$/Load_structure/Load_structure_info.py" root0="SKIP_INSPECTION" />
+    <setting file="file://$PROJECT_DIR$/EMCD_GUI_beta.py" root0="SKIP_INSPECTION" />
+    <setting file="file://$PROJECT_DIR$/Volume_dhkl/volume_dhkl_class.py" root0="SKIP_INSPECTION" />
+    <setting file="file://$PROJECT_DIR$/G_Optimization/Result_Template.py" root0="SKIP_INSPECTION" />
+    <setting file="file://$PROJECT_DIR$/Make_Menus/Make_Main_Menu.py" root0="SKIP_INSPECTION" />
+    <setting file="file://$PROJECT_DIR$/G_Optimization/G_Optimization_class.py" root0="SKIP_INSPECTION" />
+    <setting file="file://$PROJECT_DIR$/Physics_Constans/Physics_Constant.py" root0="SKIP_INSPECTION" />
+  </component>
+  <component name="IdeDocumentHistory">
+    <option name="CHANGED_PATHS">
+      <list>
+        <option value="$PROJECT_DIR$/base_testing_001.py" />
+        <option value="$PROJECT_DIR$/Testing_001.py" />
+        <option value="$PROJECT_DIR$/Testing_002.py" />
+        <option value="$PROJECT_DIR$/bcc_case.py" />
+        <option value="$PROJECT_DIR$/EMCD_GUI.py" />
+        <option value="$PROJECT_DIR$/from_net.py" />
+        <option value="$PROJECT_DIR$/box_sizer_learning_002.py" />
+        <option value="$PROJECT_DIR$/box_sizer_learning.py" />
+        <option value="$PROJECT_DIR$/fancy_text_001.py" />
+        <option value="$PROJECT_DIR$/Nesting_three_Horizontal_splitter.py" />
+        <option value="$PROJECT_DIR$/Calculate_Potential/Si_project_potential.py" />
+        <option value="$PROJECT_DIR$/box_no_need_scrool.py" />
+        <option value="$PROJECT_DIR$/OKULAR_MIMIC.py" />
+        <option value="$PROJECT_DIR$/lobato_electron_scattering_test.py" />
+        <option value="$PROJECT_DIR$/Calculate_Potential/Lobato_test_Ag.py" />
+        <option value="$PROJECT_DIR$/Calculate_Potential/lobato_electron_scattering_test.py" />
+        <option value="$PROJECT_DIR$/Calculate_Potential/Lobato_parameters.py" />
+        <option value="$PROJECT_DIR$/Calculate_Potential/Maximize_EMCD.py" />
+        <option value="$PROJECT_DIR$/Maximize_EMCD.py" />
+        <option value="$PROJECT_DIR$/__init__.py" />
+        <option value="$PROJECT_DIR$/Tem_properties.py" />
+        <option value="$PROJECT_DIR$/Common_Module/Common_method.py" />
+        <option value="$PROJECT_DIR$/G_Optimization/__init__.py" />
+        <option value="$PROJECT_DIR$/Physics_Constans/Physics_Constant.py" />
+        <option value="$PROJECT_DIR$/Volume_dhkl/volume_dhkl_class.py" />
+        <option value="$PROJECT_DIR$/G_Optimization/Result_Template.py" />
+        <option value="$PROJECT_DIR$/Testing_class/gird.py" />
+        <option value="$PROJECT_DIR$/Testing_class/basic_grid.py" />
+        <option value="$PROJECT_DIR$/G_Optimization/Result_grid_Template.py" />
+        <option value="$PROJECT_DIR$/Load_structure/Load_structure_info.py" />
+        <option value="$PROJECT_DIR$/Testing_class/swap_column_value_grid.py" />
+        <option value="$PROJECT_DIR$/Plotting_Module/Plot_G_Optimization.py" />
+        <option value="$PROJECT_DIR$/Make_Menus/Make_Main_Menu.py" />
+        <option value="$PROJECT_DIR$/Testing_class/Test_class.py" />
+        <option value="$PROJECT_DIR$/TEM_Properties/Tem_properties.py" />
+        <option value="$PROJECT_DIR$/G_Optimization/Generate_Template.py" />
+        <option value="$PROJECT_DIR$/EMCD_GUI_beta.py" />
+        <option value="$PROJECT_DIR$/G_Optimization/G_Optimization_class.py" />
+        <option value="$PROJECT_DIR$/Lobato_Constants/Lobato_parameter.py" />
+      </list>
+    </option>
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 5
+}]]></component>
+  <component name="ProjectFrameBounds" extendedState="6">
+    <option name="x" value="2" />
+    <option name="y" value="-5" />
+    <option name="width" value="1918" />
+    <option name="height" value="1028" />
+  </component>
+  <component name="ProjectId" id="2EnYJiciQ5DgjHB9XwHllFr837W" />
+  <component name="ProjectView">
+    <navigator proportions="" version="1">
+      <foldersAlwaysOnTop value="true" />
+    </navigator>
+    <panes>
+      <pane id="ProjectPane">
+        <subPane>
+          <expand>
+            <path>
+              <item name="EMCD_GUI" type="b2602c69:ProjectViewProjectNode" />
+              <item name="EMCD_GUI" type="462c0819:PsiDirectoryNode" />
+            </path>
+          </expand>
+          <select />
+        </subPane>
+      </pane>
+      <pane id="Scope" />
+    </panes>
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "ai.playground.ignore.import.keys.banner.in.settings": "true",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="PyConsoleOptionsProvider">
+    <option name="myPythonConsoleState">
+      <console-settings>
+        <option name="useSoftWraps" value="true" />
+      </console-settings>
+    </option>
+  </component>
+  <component name="ReadonlyStatusHandler">
+    <option name="SHOW_DIALOG" value="false" />
+  </component>
+  <component name="RunManager" selected="Python.EMCD_GUI_beta">
+    <configuration name="EMCD_GUI_beta" type="PythonConfigurationType" factoryName="Python" temporary="true">
+      <module name="EMCD_GUI" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="$USER_HOME$/anaconda2/bin/python" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/EMCD_GUI_beta.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="G_Optimization_class" type="PythonConfigurationType" factoryName="Python" temporary="true">
+      <module name="EMCD_GUI" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/G_Optimization" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/G_Optimization/G_Optimization_class.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="Result_grid_Template" type="PythonConfigurationType" factoryName="Python" temporary="true">
+      <module name="EMCD_GUI" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/G_Optimization" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/G_Optimization/Result_grid_Template.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="Test_class" type="PythonConfigurationType" factoryName="Python" temporary="true">
+      <module name="EMCD_GUI" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/Testing_class" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/Testing_class/Test_class.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="PythonConfigurationType" factoryName="Python">
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <module name="" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="swap_column_value_grid" type="PythonConfigurationType" factoryName="Python" temporary="true">
+      <module name="EMCD_GUI" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/Testing_class" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/Testing_class/swap_column_value_grid.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <list>
+      <item itemvalue="Python.EMCD_GUI_beta" />
+      <item itemvalue="Python.G_Optimization_class" />
+      <item itemvalue="Python.Result_grid_Template" />
+      <item itemvalue="Python.Test_class" />
+      <item itemvalue="Python.swap_column_value_grid" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.EMCD_GUI_beta" />
+        <item itemvalue="Python.G_Optimization_class" />
+        <item itemvalue="Python.swap_column_value_grid" />
+        <item itemvalue="Python.Test_class" />
+        <item itemvalue="Python.Result_grid_Template" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-PY-253.29346.142" />
+        <option value="bundled-python-sdk-f2b7a9f6281b-6e1f45a539f7-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-253.29346.142" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="SvnConfiguration">
+    <configuration />
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="e884abf6-0b05-475f-a8b4-b746c79d26ff" name="Default" comment="" />
+      <created>1516270310965</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1516270310965</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TodoView" selected-index="1">
+    <todo-panel id="selected-file">
+      <is-autoscroll-to-source value="true" />
+    </todo-panel>
+    <todo-panel id="all">
+      <are-packages-shown value="true" />
+      <is-autoscroll-to-source value="true" />
+    </todo-panel>
+  </component>
+  <component name="ToolWindowManager">
+    <frame x="-1" y="-8" width="1922" height="1049" extended-state="6" />
+    <layout>
+      <window_info active="true" content_ui="combo" id="Project" order="2" visible="true" weight="0.16649048" />
+      <window_info anchor="bottom" id="TODO" order="10" weight="0.3299435" />
+      <window_info anchor="bottom" id="Event Log" order="4" side_tool="true" />
+      <window_info anchor="bottom" id="Run" order="6" weight="0.32542372" />
+      <window_info anchor="bottom" id="Version Control" order="5" show_stripe_button="false" />
+      <window_info anchor="bottom" id="Python Console" order="9" weight="0.3141243" />
+      <window_info id="Structure" order="2" side_tool="true" />
+      <window_info anchor="bottom" id="Terminal" order="7" />
+      <window_info anchor="bottom" id="Debug" order="8" />
+      <window_info id="Favorites" order="2" side_tool="true" />
+      <window_info anchor="right" content_ui="combo" id="Hierarchy" order="2" weight="0.25" />
+      <window_info anchor="right" id="Commander" order="0" weight="0.4" />
+      <window_info anchor="right" id="Ant Build" order="1" weight="0.25" />
+      <window_info anchor="right" id="Data View" order="3" />
+      <window_info anchor="bottom" id="Message" order="0" />
+      <window_info anchor="bottom" id="Inspection" order="3" weight="0.4" />
+      <window_info anchor="bottom" id="Cvs" order="2" weight="0.25" />
+      <window_info anchor="bottom" id="Find" order="1" />
+    </layout>
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsContentAnnotationSettings">
+    <option name="myLimit" value="2678400000" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$USER_HOME$/anaconda2/lib/python2.7/site-packages/wx-3.0-gtk2/wx/_misc.py</url>
+          <line>5632</line>
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/Nesting_three_Horizontal_splitter.py</url>
+          <line>340</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/Calculate_Potential/Lobato_test_Ag.py</url>
+          <line>2</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/Testing_class/Test_class.py</url>
+          <option name="timeStamp" value="6" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="editorHistoryManager">
+    <entry file="file://$PROJECT_DIR$/Testing_002.py" />
+    <entry file="file://$PROJECT_DIR$/Testing_001.py" />
+    <entry file="file://$PROJECT_DIR$/My_text_Editor.py" />
+    <entry file="file://$PROJECT_DIR$/Testing_002.py" />
+    <entry file="file://$PROJECT_DIR$/base_testing_001.py" />
+    <entry file="file://$PROJECT_DIR$/base_testing_001.py" />
+    <entry file="file://$PROJECT_DIR$/base_testing_001.py" />
+    <entry file="file://$PROJECT_DIR$/base_testing_001.py" />
+    <entry file="file://$PROJECT_DIR$/base_testing_001.py" />
+    <entry file="file://$PROJECT_DIR$/My_text_Editor.py" />
+    <entry file="file://$PROJECT_DIR$/Testing_001.py" />
+    <entry file="file://$PROJECT_DIR$/Testing_002.py" />
+    <entry file="file://$USER_HOME$/anaconda2/lib/python2.7/site-packages/wx-3.0-gtk2/wx/_misc.py" />
+    <entry file="file://$PROJECT_DIR$/from_net.py" />
+    <entry file="file://$PROJECT_DIR$/box_sizer_learning_002.py" />
+    <entry file="file://$PROJECT_DIR$/box_sizer_learning.py" />
+    <entry file="file://$PROJECT_DIR$/bcc_case.py" />
+    <entry file="file://$PROJECT_DIR$/fancy_text_001.py" />
+    <entry file="file://$PROJECT_DIR$/BaFe12O19_class.py" />
+    <entry file="file://$PROJECT_DIR$/Calculate_Potential/Si_project_potential.py" />
+    <entry file="file://$PROJECT_DIR$/box_no_need_scrool.py" />
+    <entry file="file://$PROJECT_DIR$/EMCD_GUI.py" />
+    <entry file="file://$PROJECT_DIR$/Nesting_three_Horizontal_splitter.py" />
+    <entry file="file://$PROJECT_DIR$/lobato_electron_scattering_test.py" />
+    <entry file="file://$PROJECT_DIR$/Calculate_Potential/Lobato_test_Ag.py" />
+    <entry file="file://$PROJECT_DIR$/Calculate_Potential/lobato_electron_scattering_test.py" />
+    <entry file="file://$PROJECT_DIR$/Calculate_Potential/Lobato_parameters.py" />
+    <entry file="file://$PROJECT_DIR$/Calculate_Potential/Maximize_EMCD.py" />
+    <entry file="file://$PROJECT_DIR$/../G_OPTIMZATION/Calculate_Potential/Maximize_EMCD.py" />
+    <entry file="file://$PROJECT_DIR$/Physics_Constant.py" />
+    <entry file="file://$PROJECT_DIR$/Tem_properties.py" />
+    <entry file="file://$PROJECT_DIR$/Maximize_EMCD.py" />
+    <entry file="file://$PROJECT_DIR$/Nesting_three_Horizontal_splitter_BACKUP.py" />
+    <entry file="file://$PROJECT_DIR$/OKULAR_MIMIC.py" />
+    <entry file="file://$PROJECT_DIR$/Testing_class/basic_grid.py" />
+    <entry file="file://$PROJECT_DIR$/Testing_class/swap_column_value_grid.py" />
+    <entry file="file://$PROJECT_DIR$/Lobato_Constants/Lobato_parameters.py" />
+    <entry file="file://$PROJECT_DIR$/Plotting_Module/Plot_G_Optimization.py" />
+    <entry file="file://$PROJECT_DIR$/Testing_class/Test_class.py" />
+    <entry file="file://$PROJECT_DIR$/Common_Module/Common_method.py" />
+    <entry file="file://$PROJECT_DIR$/Volume_dhkl/volume_dhkl_class.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="2808">
+          <caret line="105" column="51" selection-start-line="105" selection-start-column="51" selection-end-line="105" selection-end-column="51" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Physics_Constans/Physics_Constant.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="567">
+          <caret line="21" column="106" lean-forward="true" selection-start-line="21" selection-start-column="106" selection-end-line="21" selection-end-column="106" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Make_Menus/Make_Main_Menu.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-1566">
+          <caret line="24" column="24" selection-start-line="24" selection-start-column="24" selection-end-line="24" selection-end-column="24" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Load_structure/Load_structure_info.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="1132">
+          <caret line="102" column="89" selection-start-line="102" selection-start-column="89" selection-end-line="102" selection-end-column="89" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/G_Optimization/Result_Template.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="691">
+          <caret line="68" column="96" lean-forward="true" selection-start-line="68" selection-start-column="96" selection-end-line="68" selection-end-column="96" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/G_Optimization/Result_grid_Template.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="1674">
+          <caret line="67" column="25" selection-start-line="67" selection-start-column="25" selection-end-line="67" selection-end-column="25" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/G_Optimization/Generate_Template.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="378">
+          <caret line="16" column="25" selection-start-line="16" selection-start-column="25" selection-end-line="16" selection-end-column="25" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/TEM_Properties/Tem_properties.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-875">
+          <caret line="14" column="38" lean-forward="true" selection-start-line="14" selection-start-column="38" selection-end-line="14" selection-end-column="38" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/G_Optimization/G_Optimization_class.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="27">
+          <caret line="12" column="25" selection-start-line="12" selection-start-column="25" selection-end-line="12" selection-end-column="25" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Lobato_Constants/Lobato_parameter.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="637">
+          <caret line="569" lean-forward="true" selection-start-line="569" selection-end-line="569" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/EMCD_GUI_beta.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="799">
+          <caret line="182" column="71" selection-start-line="182" selection-start-column="71" selection-end-line="182" selection-end-column="71" />
+        </state>
+      </provider>
+    </entry>
+  </component>
+</project>
