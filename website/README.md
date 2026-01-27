@@ -1,238 +1,78 @@
-# EMCD Web Application - README
+# CrystalView Web - EMCD GUI
 
-## 🚀 EMCD Web Application
+A React-based web application that mirrors the Python EMCD (Electron Microscopy Circular Dichroism) GUI application.
 
-A professional, interactive web-based application for Electron Microscopy Circular Dichroism (EMCD) calculations and crystal structure analysis.
+## Features
 
-### ✨ Features
+- **Structure File Parsing**: Upload WIEN2K structure files (.struct) to analyze crystal structures
+- **G-Optimization Calculator**: Calculate optimized G(hkl) vectors for EMCD experimentation
+- **Results Display**: View and sort Fourier components (Vg), extinction distances, phases, and partial structure factors
+- **Export Data**: Save calculation results to CSV files
 
-- **Crystal Structure Calculator**: Calculate volumes, d-spacing, and lattice parameters
-- **G-Vector Optimizer**: Find optimal diffraction vectors for EMCD experiments
-- **TEM Properties Calculator**: Compute electron microscopy properties and relativistic corrections
-- **Professional UI**: Clean, modern, responsive design
-- **Scientific Calculations**: Based on NumPy and peer-reviewed physics algorithms
-- **File Upload Support**: Load WIEN2K crystal structure files
-- **Export Results**: Download calculations as CSV files
+## Getting Started
 
-### 📋 System Requirements
+### Prerequisites
 
-- Python 3.7 or higher
-- Windows, macOS, or Linux
-- Modern web browser (Chrome, Firefox, Safari, Edge)
+- Node.js (v18 or higher) - Download from https://nodejs.org/
+- npm (comes with Node.js)
 
-### 🔧 Installation
+### Installation
 
-1. **Navigate to the website directory**:
-```bash
-cd website
-```
+**If you don't have Node.js installed:**
+1. Download Node.js from https://nodejs.org/ (LTS version recommended)
+2. Run the installer and follow the instructions
+3. Restart your terminal/VS Code after installation
 
-2. **Create a virtual environment** (recommended):
-```bash
-python -m venv venv
-```
+1. Navigate to the website folder:
+   ```bash
+   cd website
+   ```
 
-3. **Activate the virtual environment**:
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-**Windows**:
-```bash
-venv\Scripts\activate
-```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-**macOS/Linux**:
-```bash
-source venv/bin/activate
-```
+4. Open your browser to `http://localhost:3000`
 
-4. **Install dependencies**:
-```bash
-pip install -r requirements.txt
-```
+## Usage
 
-### 🌐 Running the Application
+1. Click the **CALCULATIONS** button in the status bar
+2. Upload a WIEN2K structure file (.struct)
+3. Configure crystal and beam parameters
+4. Set atom configurations (mark magnetic atoms)
+5. Review atomic coordinates
+6. Click **Calculate** to perform G-Optimization
+7. View and export results
 
-From the `website` directory with activated virtual environment:
+## Structure File Format
 
-```bash
-python run.py
-```
+The application supports WIEN2K structure files (.struct) containing:
+- Material name
+- Lattice type and parameters
+- Atomic positions and multiplicities
+- Atomic numbers (Z)
 
-The application will be available at: **http://localhost:5000**
+## Physics Implementation
 
-### 📚 Usage
+This web application implements the same physics calculations as the Python version:
 
-#### 1. **Crystal Calculator**
-- Input lattice parameters (a, b, c, α, β, γ)
-- Choose crystal system type
-- Calculate volumes and d-spacing for specific Miller indices
+- **Crystal Volume**: Generalized formula for any lattice type
+- **d(hkl) Calculation**: Interplanar distance for all 7 crystal systems
+- **Lobato Scattering Factors**: Electron scattering using Lobato fitting parameters
+- **Fourier Components**: Crystal potential Vg calculation
+- **Extinction Distance**: Based on Bragg angle and scattering factor
+- **Partial Structure Factor**: For magnetic atoms with spin alignment
 
-#### 2. **G-Vector Optimizer**
-- Configure crystal lattice parameters
-- Set acceleration voltage (60-1000 kV)
-- Define search range for G-vectors
-- View top 10 optimal vectors with signal intensities
+## Author
 
-#### 3. **TEM Properties**
-- Select microscope acceleration voltage
-- Automatically calculates:
-  - De Broglie wavelength
-  - Electron velocity
-  - Relativistic correction factors
-  - Wave vectors
-  - Interaction parameters
+Based on the original Python application by **Devendra Singh Negi, Uppsala University, Sweden**
 
-### 🎯 Crystal Systems Supported
+## License
 
-- Cubic (SC, BCC, FCC)
-- Tetragonal
-- Hexagonal
-- Orthorhombic
-- Rhombohedral
-- Monoclinic
-- Triclinic
-
-### 📊 Calculations
-
-All calculations are based on:
-- Classical crystallography (d-spacing formula)
-- Relativistic quantum mechanics (electron properties)
-- TEM physics (interaction parameters)
-- peer-reviewed scientific literature
-
-### 🗂️ Project Structure
-
-```
-website/
-├── app/
-│   ├── __init__.py                 # Flask app factory
-│   ├── routes.py                   # API endpoints
-│   ├── calculations/
-│   │   └── emcd_calculations.py   # Physics calculations
-│   ├── templates/
-│   │   ├── index.html             # Home page
-│   │   ├── calculator.html        # Crystal calculator
-│   │   ├── optimizer.html         # G-vector optimizer
-│   │   └── properties.html        # TEM properties
-│   └── static/
-│       ├── css/
-│       │   └── style.css          # Professional styling
-│       └── js/
-│           ├── main.js            # Utility functions
-│           ├── calculator.js      # Calculator logic
-│           ├── optimizer.js       # Optimizer logic
-│           └── properties.js      # Properties logic
-├── uploads/                        # File uploads directory
-├── run.py                         # Application entry point
-├── config.py                      # Configuration
-└── requirements.txt               # Python dependencies
-```
-
-### 🔌 API Endpoints
-
-| Method | Endpoint | Purpose |
-|--------|----------|---------|
-| POST | `/api/calculate-volume` | Calculate crystal volume |
-| POST | `/api/calculate-dhkl` | Calculate d-spacing |
-| POST | `/api/calculate-tem-properties` | Calculate TEM properties |
-| POST | `/api/optimize-g-vector` | Optimize G-vectors |
-| POST | `/api/upload-structure` | Upload crystal structure file |
-| GET | `/api/get-physical-constants` | Retrieve physical constants |
-| GET | `/api/health` | Health check |
-
-### 🎨 Features
-
-**Professional UI**:
-- Responsive design (mobile, tablet, desktop)
-- Dark/light color scheme
-- Smooth animations and transitions
-- Intuitive navigation
-- Real-time form validation
-
-**User Experience**:
-- Interactive forms with helpful hints
-- Real-time calculations
-- Clear result presentation
-- Export functionality (CSV)
-- Error handling and user feedback
-
-### ⚙️ Configuration
-
-Edit `config.py` to customize:
-- Server host and port
-- Upload folder location
-- Maximum file size
-- Application settings
-
-### 🐛 Troubleshooting
-
-**Port already in use**:
-```bash
-python run.py --port 8000
-```
-
-**Module not found errors**:
-```bash
-pip install -r requirements.txt --upgrade
-```
-
-**Permission denied on Linux/Mac**:
-```bash
-chmod +x run.py
-```
-
-### 📦 Deployment
-
-For production deployment:
-
-1. **Install Gunicorn**:
-```bash
-pip install gunicorn
-```
-
-2. **Run with Gunicorn**:
-```bash
-gunicorn -w 4 -b 0.0.0.0:5000 run:app
-```
-
-3. **Use a reverse proxy** (Nginx/Apache) for SSL and load balancing
-
-### 📝 Notes
-
-- All calculations are performed server-side for accuracy
-- Results are displayed with appropriate significant figures
-- Export functionality available in CSV format
-- No data is stored permanently (calculations are stateless)
-
-### 👨‍💻 Development
-
-For development modifications:
-- Edit templates in `app/templates/`
-- Update styles in `app/static/css/`
-- Modify JavaScript in `app/static/js/`
-- Add new calculations in `app/calculations/`
-- Create new routes in `app/routes.py`
-
-### 📄 License
-
-This application is provided as-is for research and educational purposes.
-
-### 🤝 Support
-
-For issues or questions:
-1. Check the documentation page in the application
-2. Review calculation methods in code comments
-3. Verify input parameters are in correct units
-
-### 🔬 Scientific References
-
-Calculations are based on:
-- International Tables for Crystallography
-- Transmission Electron Microscopy (TEM) Physics
-- Electron Optics and Electron Microscopy
-- Relativistic Quantum Mechanics
-
----
-
-**Version**: 1.0.0  
-**Last Updated**: January 2026  
-**Built with**: Flask, NumPy, HTML5, CSS3, JavaScript
+MIT License
