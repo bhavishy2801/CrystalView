@@ -35,10 +35,9 @@ A React-based web application that mirrors the Python EMCD (Electron Microscopy 
 
 3. Start the development server:
    ```bash
-   npm run dev
+   npm run build
+   npm start
    ```
-
-4. Open your browser to `http://localhost:3000`
 
 ## Usage
 
