@@ -174,8 +174,9 @@ function Step2Parameters({ formData, onChange }) {
               value={formData.materialThickness}
               step="0.1"
               disabled={formData.noThickness}
-              onChange={(e) => onChange('materialThickness', parseFloat(e.target.value) || 0)}
+              onChange={(e) => onChange('materialThickness', e.target.value)}
             />
+
           </div>
           <div className="form-check" style={{ marginTop: '1.5rem' }}>
             <input

@@ -1,12 +1,11 @@
 import React from 'react'
 
-function WelcomeScreen() {
+function WelcomeScreen({onOpenCalculations}) {
   return (
     <div className="welcome-screen">
-      <h2>Welcome to EMCD GUI</h2>
-      <p>
+      <h2>
         Electron Microscopy Circular Dichroism - G Optimization Calculator
-      </p>
+      </h2>
       
       <div className="features">
         <div className="feature">
@@ -30,12 +29,14 @@ function WelcomeScreen() {
           <p>Save your calculation results for further analysis</p>
         </div>
       </div>
-      
-      <div style={{ marginTop: '3rem' }}>
-        <p style={{ marginBottom: '1rem', color: '#64748b' }}>
-          Click the <strong>CALCULATIONS</strong> button below to get started
-        </p>
-        <div style={{ fontSize: '3rem' }}>👇</div>
+
+      <div className="flex justify-center">
+        <button
+          className="btn btn-accent btn-lg w-auto"
+          onClick={onOpenCalculations}
+        >
+          🔬 CALCULATE
+        </button>
       </div>
     </div>
   )

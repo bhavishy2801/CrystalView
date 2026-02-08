@@ -42,6 +42,8 @@ dist/
 public/
 resources/
 .cache/
+release/
+dist/
 
 # Temporary files
 *.tmp

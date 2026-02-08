@@ -1,10 +1,11 @@
-import React from 'react'
-
 function Statusbar({ onOpenCalculations }) {
   return (
-    <div className="statusbar">
-      <button className="btn btn-accent btn-lg" onClick={onOpenCalculations}>
-        🔬 CALCULATIONS
+    <div className="flex justify-center">
+      <button
+        className="btn btn-accent btn-lg w-auto"
+        onClick={onOpenCalculations}
+      >
+        🔬 CALCULATE
       </button>
     </div>
   )

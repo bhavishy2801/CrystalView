@@ -1,33 +1,27 @@
 import React, { useState } from 'react'
 import Header from './components/Header'
-import Sidebar from './components/Sidebar'
 import MainContent from './components/MainContent'
-import Statusbar from './components/Statusbar'
 import GOptimizationModal from './components/GOptimizationModal'
+import PlotModal from './components/PlotModal'
 
 function App() {
-  const [leftPanelCollapsed, setLeftPanelCollapsed] = useState(false)
   const [showGOptModal, setShowGOptModal] = useState(false)
   const [structureData, setStructureData] = useState(null)
   const [results, setResults] = useState(null)
+  const [showPlot, setShowPlot] = useState(false)
+
 
   return (
     <div className="app-container">
       <Header />
       <div className="main-content">
-        <Sidebar 
-          onTogglePanel={() => setLeftPanelCollapsed(!leftPanelCollapsed)}
-          isPanelCollapsed={leftPanelCollapsed}
-        />
-        <MainContent 
-          leftPanelCollapsed={leftPanelCollapsed}
+        <MainContent
           structureData={structureData}
           results={results}
+          onOpenCalculations={() => setShowGOptModal(true)}
+          onOpenPlot={() => setShowPlot(true)}
         />
       </div>
-      <Statusbar 
-        onOpenCalculations={() => setShowGOptModal(true)}
-      />
       
       {showGOptModal && (
         <GOptimizationModal
@@ -37,6 +31,14 @@ function App() {
           setResults={setResults}
         />
       )}
+
+      {showPlot && (
+        <PlotModal
+          results={results}
+          onClose={() => setShowPlot(false)}
+        />
+      )}
+
     </div>
   )
 }

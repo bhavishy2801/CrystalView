@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react'
 import { sortResults, exportToCSV } from '../utils/gOptimization'
 
-function ResultsGrid({ results, structureData }) {
+function ResultsGrid({ results, structureData, onOpenPlot }) {
   const [sortColumn, setSortColumn] = useState(null)
   const [sortAscending, setSortAscending] = useState(true)
 
@@ -31,6 +31,8 @@ function ResultsGrid({ results, structureData }) {
   }
 
   const { maxPSFData } = results
+  console.log(results)
+
 
   return (
     <div>
@@ -62,6 +64,13 @@ function ResultsGrid({ results, structureData }) {
         <button className="btn btn-success" onClick={handleSave}>
           💾 Save Data
         </button>
+        <button
+          className="btn btn-primary"
+          onClick={onOpenPlot}
+        >
+          📈 Plot Graph
+        </button>
+
         <span style={{ fontSize: '0.875rem', color: '#64748b', alignSelf: 'center', marginLeft: '1rem' }}>
           💡 Click column headers to sort | Optimum thickness = Extinction distance / 2
         </span>
