@@ -1,6 +1,19 @@
-// Lobato Fitting Parameters - matching Python Lobato_parameter.py EXACTLY
-// Electron scattering factors for elements Z=1 to Z=100
+/**
+ * Lobato Fitting Parameters
+ * 
+ * Electron scattering factors for elements Z=1 to Z=100.
+ * Based on Lobato & Van Dyck parameterization.
+ * Implementation matches Python Lobato_parameter.py exactly.
+ * 
+ * @module lobatoParameters
+ */
 
+/**
+ * Returns Lobato fitting parameters for a given atomic number.
+ * 
+ * @param {number} Z - Atomic number (1-100)
+ * @returns {Object} Object containing ai and bi coefficient arrays
+ */
 export function getLobatoParameters(Z) {
   const params = {
     // Hydrogen (H)
@@ -509,28 +522,26 @@ export function getLobatoParameters(Z) {
   return params[Z] || params[26]
 }
 
-// Calculate electron scattering factor using Lobato parameters
-// EXACTLY matching Python implementation in G_Optimization_class.py lines 614-620
+/**
+ * Calculates the Lobato electron scattering factor for a given element.
+ * 
+ * Uses the Lobato & Van Dyck parameterization formula:
+ * f(g) = Σ[ai * (2 + bi*g²) / (1 + bi*g²)²]
+ * 
+ * @param {number} Z - Atomic number
+ * @param {number} gMagnitude - Reciprocal space magnitude (1/d) in 1/meters
+ * @returns {number} Scattering factor value
+ */
 export function calculateLobatoScatteringFactor(Z, gMagnitude) {
   const { ai, bi } = getLobatoParameters(Z)
-  
-  // Python:
-  // self.Lobato_Scattering_Factor = 0
-  // for lobato_index in range(5):
-  //     ai = self.Lobato_Ai[lobato_index] * (1e-10)   #-- Since the unit of ai = 1e-10
-  //     bi = self.Lobato_Bi[lobato_index] * (1e-20)   #- Since the unit of  bi = 1e-20
-  //     lobato_nume = (ai * (2 + (bi*(self.g_magnitude**2))))
-  //     lobato_deno = ((1 + (bi*(self.g_magnitude**2)))**2)
-  //     lobato_scattering_factor = (lobato_nume/lobato_deno)
-  //     self.Lobato_Scattering_Factor = self.Lobato_Scattering_Factor + lobato_scattering_factor
   
   let scatteringFactor = 0
   for (let i = 0; i < 5; i++) {
     const aiValue = ai[i] * 1e-10  // Unit of ai = 1e-10
     const biValue = bi[i] * 1e-20  // Unit of bi = 1e-20
-    const lobato_nume = aiValue * (2 + (biValue * (gMagnitude ** 2)))
-    const lobato_deno = (1 + (biValue * (gMagnitude ** 2))) ** 2
-    scatteringFactor += lobato_nume / lobato_deno
+    const numerator = aiValue * (2 + (biValue * (gMagnitude ** 2)))
+    const denominator = (1 + (biValue * (gMagnitude ** 2))) ** 2
+    scatteringFactor += numerator / denominator
   }
   
   return scatteringFactor

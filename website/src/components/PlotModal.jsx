@@ -9,14 +9,8 @@ import {
   Legend,
   ResponsiveContainer
 } from "recharts"
-
-// Distinct color palette for plot lines
-const PLOT_COLORS = [
-  "#e6194b", "#3cb44b", "#4363d8", "#f58231", "#911eb4",
-  "#42d4f4", "#f032e6", "#bfef45", "#fabed4", "#469990",
-  "#dcbeff", "#9A6324", "#800000", "#aaffc3", "#808000",
-  "#000075", "#a9a9a9", "#e6beff", "#ffe119", "#000000"
-]
+import { PLOT_COLORS, drawThicknessChart } from "../utils/chartUtils"
+import { saveAsPNG } from "../utils/fileSaver"
 
 function PlotModal({ results, onClose }) {
   const [phase, setPhase] = useState("input") // "input" or "plot"
@@ -110,177 +104,19 @@ function PlotModal({ results, onClose }) {
     return value
   }
 
-  // Save graph as PNG with file picker dialog — draws chart directly on canvas
+  // Save graph as PNG using modular chart drawing utility
   const handleSaveGraph = useCallback(async () => {
     if (!data.length || !selectedReflections.length) return
 
-    const canvasW = 1600
-    const canvasH = 1000
-    const pad = { top: 60, right: 40, bottom: 80, left: 90 }
-    const plotW = canvasW - pad.left - pad.right
-    const plotH = canvasH - pad.top - pad.bottom
-
-    const canvas = document.createElement("canvas")
-    canvas.width = canvasW
-    canvas.height = canvasH
-    const ctx = canvas.getContext("2d")
-
-    // White background
-    ctx.fillStyle = "#ffffff"
-    ctx.fillRect(0, 0, canvasW, canvasH)
-
-    // Compute data bounds
-    const xMin = 0
-    const xMax = data[data.length - 1].thickness
-    let yMin = 0
-    let yMax = 0
-    const keys = selectedReflections.map(g => `(${g.h},${g.k},${g.l})`)
-    data.forEach(pt => {
-      keys.forEach(key => {
-        const v = pt[key]
-        if (v > yMax) yMax = v
-        if (v < yMin) yMin = v
-      })
-    })
-    yMax *= 1.1 // add 10% headroom
-
-    function toX(val) { return pad.left + (val - xMin) / (xMax - xMin) * plotW }
-    function toY(val) { return pad.top + plotH - (val - yMin) / (yMax - yMin) * plotH }
-
-    // Grid lines
-    ctx.strokeStyle = "#e0e0e0"
-    ctx.lineWidth = 1
-    const numGridX = 10
-    const numGridY = 8
-    for (let i = 0; i <= numGridX; i++) {
-      const x = pad.left + (plotW / numGridX) * i
-      ctx.beginPath(); ctx.moveTo(x, pad.top); ctx.lineTo(x, pad.top + plotH); ctx.stroke()
-    }
-    for (let i = 0; i <= numGridY; i++) {
-      const y = pad.top + (plotH / numGridY) * i
-      ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(pad.left + plotW, y); ctx.stroke()
-    }
-
-    // Axes border
-    ctx.strokeStyle = "#333333"
-    ctx.lineWidth = 2
-    ctx.strokeRect(pad.left, pad.top, plotW, plotH)
-
-    // X-axis tick labels
-    ctx.fillStyle = "#333333"
-    ctx.font = "22px sans-serif"
-    ctx.textAlign = "center"
-    for (let i = 0; i <= numGridX; i++) {
-      const val = xMin + (xMax - xMin) / numGridX * i
-      const x = toX(val)
-      ctx.fillText(val.toFixed(0), x, pad.top + plotH + 30)
-    }
-
-    // Y-axis tick labels
-    ctx.textAlign = "right"
-    for (let i = 0; i <= numGridY; i++) {
-      const val = yMin + (yMax - yMin) / numGridY * i
-      const y = toY(val)
-      ctx.fillText(val.toFixed(2), pad.left - 10, y + 6)
-    }
-
-    // Axis titles
-    ctx.font = "bold 24px sans-serif"
-    ctx.fillStyle = "#222222"
-    ctx.textAlign = "center"
-    ctx.fillText("Thickness (nm)", pad.left + plotW / 2, canvasH - 10)
-
-    ctx.save()
-    ctx.translate(22, pad.top + plotH / 2)
-    ctx.rotate(-Math.PI / 2)
-    ctx.fillText("Thickness Fn × SF", 0, 0)
-    ctx.restore()
-
-    // Chart title
-    ctx.font = "bold 28px sans-serif"
-    ctx.fillStyle = "#111111"
-    ctx.textAlign = "center"
-    ctx.fillText("Thickness Dependence Plot", canvasW / 2, 36)
-
-    // Draw data lines
-    selectedReflections.forEach((g, idx) => {
-      const key = `(${g.h},${g.k},${g.l})`
-      const color = PLOT_COLORS[idx % PLOT_COLORS.length]
-      ctx.strokeStyle = color
-      ctx.lineWidth = 2.5
-      ctx.beginPath()
-      data.forEach((pt, i) => {
-        const x = toX(pt.thickness)
-        const y = toY(pt[key])
-        if (i === 0) ctx.moveTo(x, y)
-        else ctx.lineTo(x, y)
-      })
-      ctx.stroke()
+    const canvas = drawThicknessChart({
+      data,
+      reflections: selectedReflections,
+      width: 1600,
+      height: 1000
     })
 
-    // Legend (bottom-right area inside the plot)
-    const legendX = pad.left + plotW - 20
-    const legendY = pad.top + 20
-    const lineH = 28
-    const legendW = 420
-    const legendH = selectedReflections.length * lineH + 16
-
-    ctx.fillStyle = "rgba(255,255,255,0.92)"
-    ctx.fillRect(legendX - legendW, legendY, legendW, legendH)
-    ctx.strokeStyle = "#cccccc"
-    ctx.lineWidth = 1
-    ctx.strokeRect(legendX - legendW, legendY, legendW, legendH)
-
-    selectedReflections.forEach((g, idx) => {
-      const color = PLOT_COLORS[idx % PLOT_COLORS.length]
-      const y = legendY + 20 + idx * lineH
-
-      // Color line swatch
-      ctx.strokeStyle = color
-      ctx.lineWidth = 3
-      ctx.beginPath()
-      ctx.moveTo(legendX - legendW + 12, y)
-      ctx.lineTo(legendX - legendW + 42, y)
-      ctx.stroke()
-
-      // Label
-      ctx.fillStyle = "#222222"
-      ctx.font = "18px sans-serif"
-      ctx.textAlign = "left"
-      ctx.fillText(
-        `(${g.h},${g.k},${g.l})  ξ=${g.extinctionDistance.toFixed(2)} nm  SF=${g.SF.toFixed(4)}`,
-        legendX - legendW + 50,
-        y + 5
-      )
-    })
-
-    // Export to PNG blob and prompt save dialog
     canvas.toBlob(async (pngBlob) => {
-      if (!pngBlob) return
-      const defaultName = "thickness_plot.png"
-
-      if (window.showSaveFilePicker) {
-        try {
-          const handle = await window.showSaveFilePicker({
-            suggestedName: defaultName,
-            types: [{
-              description: "PNG Images",
-              accept: { "image/png": [".png"] }
-            }]
-          })
-          const writable = await handle.createWritable()
-          await writable.write(pngBlob)
-          await writable.close()
-        } catch (err) {
-          if (err.name !== "AbortError") console.error("Save failed:", err)
-        }
-      } else {
-        const a = document.createElement("a")
-        a.href = URL.createObjectURL(pngBlob)
-        a.download = defaultName
-        a.click()
-        URL.revokeObjectURL(a.href)
-      }
+      await saveAsPNG(pngBlob, "thickness_plot.png")
     }, "image/png")
   }, [data, selectedReflections])
 

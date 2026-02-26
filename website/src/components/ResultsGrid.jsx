@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react'
 import { sortResults, exportToCSV } from '../utils/gOptimization'
+import { saveAsCSV } from '../utils/fileSaver'
 
 function ResultsGrid({ results, structureData, onOpenPlot }) {
   const [sortColumn, setSortColumn] = useState(null)
@@ -21,38 +22,11 @@ function ResultsGrid({ results, structureData, onOpenPlot }) {
 
   const handleSave = async () => {
     const csv = exportToCSV(sortedResults, results.materialTitle, results.noThickness)
-    const blob = new Blob([csv], { type: 'text/csv' })
     const defaultName = `${results.materialTitle || 'results'}_g_optimization.csv`
-
-    // Use File System Access API (Chromium / Electron) for "Save As" dialog
-    if (window.showSaveFilePicker) {
-      try {
-        const handle = await window.showSaveFilePicker({
-          suggestedName: defaultName,
-          types: [{
-            description: 'CSV Files',
-            accept: { 'text/csv': ['.csv'] }
-          }]
-        })
-        const writable = await handle.createWritable()
-        await writable.write(blob)
-        await writable.close()
-      } catch (err) {
-        if (err.name !== 'AbortError') console.error('Save failed:', err)
-      }
-    } else {
-      // Fallback for browsers without File System Access API
-      const url = URL.createObjectURL(blob)
-      const a = document.createElement('a')
-      a.href = url
-      a.download = defaultName
-      a.click()
-      URL.revokeObjectURL(url)
-    }
+    await saveAsCSV(csv, defaultName)
   }
 
   const { maxPSFData } = results
-  console.log(results)
 
 
   return (

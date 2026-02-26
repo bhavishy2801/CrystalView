@@ -1,31 +1,64 @@
-// Volume and d(hkl) Calculator - matching Python volume_dhkl_class.py EXACTLY
+/**
+ * Volume and d(hkl) Calculator
+ * 
+ * Calculates crystal unit cell volume and interplanar spacing (d-spacing)
+ * for various crystal lattice types.
+ * Implementation matches Python volume_dhkl_class.py exactly.
+ * 
+ * @module volumeDhkl
+ */
 
+/**
+ * Converts degrees to radians
+ * @private
+ * @param {number} deg - Angle in degrees
+ * @returns {number} Angle in radians
+ */
 function degToRad(deg) {
   return deg * Math.PI / 180
 }
 
-// Calculate the Crystal volume with generalized formula
-// EXACT match to Python: (a*b*c) * sqrt(1 - cos²α - cos²β - cos²γ + 2*cosα*cosβ*cosγ)
+/**
+ * Calculates the crystal unit cell volume using the generalized formula.
+ * Formula: V = abc × √(1 - cos²α - cos²β - cos²γ + 2cosα·cosβ·cosγ)
+ * 
+ * @param {number} a - Lattice parameter a in meters
+ * @param {number} b - Lattice parameter b in meters
+ * @param {number} c - Lattice parameter c in meters
+ * @param {number} alpha - Angle α in degrees
+ * @param {number} beta - Angle β in degrees
+ * @param {number} gamma - Angle γ in degrees
+ * @returns {number} Crystal volume in cubic meters
+ */
 export function calculateCrystalVolume(a, b, c, alpha, beta, gamma) {
-  // a, b, c are already passed as nm distance (converted to meters: nm * 1e-9)
   const cosAlpha = Math.cos(degToRad(alpha))
   const cosBeta = Math.cos(degToRad(beta))
   const cosGamma = Math.cos(degToRad(gamma))
   
-  // Python: crystal_volume = (a*b*c)* np.sqrt(1 - (np.cos(np.deg2rad(alpha))**2) - (np.cos(np.deg2rad(beta))**2) - (np.cos(np.deg2rad(gama))**2) 
-  //         + 2 * (np.cos(np.deg2rad(alpha))) * (np.cos(np.deg2rad(beta))) * (np.cos(np.deg2rad(gama))))
-  const crystalVolume = (a * b * c) * Math.sqrt(
+  return (a * b * c) * Math.sqrt(
     1 - (cosAlpha ** 2) - (cosBeta ** 2) - (cosGamma ** 2) + 
     2 * cosAlpha * cosBeta * cosGamma
   )
-  
-  return crystalVolume
 }
 
-// Calculate d(hkl) - interplanar distance
-// RETURNS 1/dhkl (g magnitude) - EXACT as Python which returns (1/dhkl)
+/**
+ * Calculates the reciprocal of d(hkl) spacing (g magnitude = 1/d_hkl).
+ * Supports multiple crystal systems: Cubic, Tetragonal, Hexagonal,
+ * Orthorhombic, Rhombohedral, Monoclinic, and Triclinic.
+ * 
+ * @param {string} latticeType - Crystal system type (e.g., 'Cubic', 'Hexagonal')
+ * @param {number} h - Miller index h
+ * @param {number} k - Miller index k
+ * @param {number} l - Miller index l
+ * @param {number} a - Lattice parameter a in meters
+ * @param {number} b - Lattice parameter b in meters
+ * @param {number} c - Lattice parameter c in meters
+ * @param {number} alpha - Angle α in degrees
+ * @param {number} beta - Angle β in degrees
+ * @param {number} gamma - Angle γ in degrees
+ * @returns {number} Reciprocal d-spacing (1/d_hkl) in 1/meters
+ */
 export function calculateDhkl(latticeType, h, k, l, a, b, c, alpha, beta, gamma) {
-  // a, b, c should be passed in meters (same units as Python - nm distance)
   const sinAlpha = Math.sin(degToRad(alpha))
   const sinBeta = Math.sin(degToRad(beta))
   const sinGamma = Math.sin(degToRad(gamma))
@@ -35,55 +68,48 @@ export function calculateDhkl(latticeType, h, k, l, a, b, c, alpha, beta, gamma)
   
   let dhkl
   
-  // Cubic (SC, BCC, FCC) - EXACT as Python
+  // Cubic (SC, BCC, FCC)
   if (['Cubic', 'cubic', 'CUBIC', 'c', 'C', 'B', 'b', 'BCC', 'bcc', 'FCC', 'fcc', 'F', 'f', 'SC', 'sc'].includes(latticeType)) {
-    // Python: nume = a; denu = np.sqrt((h**2) + (k**2) + (l**2)); dhkl = (nume/denu); return (1/dhkl)
-    const nume = a
-    const denu = Math.sqrt((h ** 2) + (k ** 2) + (l ** 2))
-    dhkl = nume / denu
+    const numerator = a
+    const denominator = Math.sqrt((h ** 2) + (k ** 2) + (l ** 2))
+    dhkl = numerator / denominator
     return 1 / dhkl
   }
   
-  // Tetragonal - EXACT as Python
+  // Tetragonal
   if (['Tetragonal', 'TET', 'tet', 'T', 't'].includes(latticeType)) {
-    // Python: nume = (a * c); denu = np.sqrt(((c**2)*((h**2)+(k**2))) + ((l*a)**2)); dhkl = (nume/denu); return (1/dhkl)
-    const nume = a * c
-    const denu = Math.sqrt(((c ** 2) * ((h ** 2) + (k ** 2))) + ((l * a) ** 2))
-    dhkl = nume / denu
+    const numerator = a * c
+    const denominator = Math.sqrt(((c ** 2) * ((h ** 2) + (k ** 2))) + ((l * a) ** 2))
+    dhkl = numerator / denominator
     return 1 / dhkl
   }
   
-  // Hexagonal - EXACT as Python
+  // Hexagonal
   if (['hcp', 'HCP', 'HEXAGONAL', 'hexagonal', 'Hexagonal', 'h', 'H'].includes(latticeType)) {
-    // Python: nume = (np.sqrt(3) * (a * c)); denu = np.sqrt(((4*(c**2))*((h**2)+(k**2)+(h*k))) + (3*((a*l)**2))); dhkl = (nume/denu); return (1/dhkl)
-    const nume = Math.sqrt(3) * a * c
-    const denu = Math.sqrt(((4 * (c ** 2)) * ((h ** 2) + (k ** 2) + (h * k))) + (3 * ((a * l) ** 2)))
-    dhkl = nume / denu
+    const numerator = Math.sqrt(3) * a * c
+    const denominator = Math.sqrt(((4 * (c ** 2)) * ((h ** 2) + (k ** 2) + (h * k))) + (3 * ((a * l) ** 2)))
+    dhkl = numerator / denominator
     return 1 / dhkl
   }
   
-  // Orthorhombic - EXACT as Python
+  // Orthorhombic
   if (['o', 'O', 'ORTHORHOMBIC', 'orthorhombic', 'ortho', 'Orthorhombic'].includes(latticeType)) {
-    // Python: t = (((h**2)/(a**2)) + ((k**2)/(b**2)) + ((l**2)/(c**2))); dhkl = (1/np.sqrt(t)); return (1/dhkl)
     const t = ((h ** 2) / (a ** 2)) + ((k ** 2) / (b ** 2)) + ((l ** 2) / (c ** 2))
     dhkl = 1 / Math.sqrt(t)
     return 1 / dhkl
   }
   
-  // Rhombohedral - EXACT as Python
+  // Rhombohedral
   if (['R', 'r', 'Rhombhohedral', 'RH', 'rh', 'RHOMBHOHEDRAL'].includes(latticeType)) {
-    // Python formula for rhombohedral:
-    // denu = ( (((h**2) + (k**2) + (l**2))*(sinalpha**2)) + ((2*( (h*k) + (k*l) + (h*l)))*(cosalpha**2))  - cosalpha )
-    const nume = (a ** 2) * (1 - (3 * (cosAlpha ** 2)) + (2 * (cosAlpha ** 3)))
-    const denu = (((h ** 2) + (k ** 2) + (l ** 2)) * (sinAlpha ** 2)) + 
+    const numerator = (a ** 2) * (1 - (3 * (cosAlpha ** 2)) + (2 * (cosAlpha ** 3)))
+    const denominator = (((h ** 2) + (k ** 2) + (l ** 2)) * (sinAlpha ** 2)) + 
                  ((2 * ((h * k) + (k * l) + (h * l))) * (cosAlpha ** 2)) - cosAlpha
-    dhkl = Math.sqrt(nume / denu)
+    dhkl = Math.sqrt(numerator / denominator)
     return 1 / dhkl
   }
   
-  // Monoclinic - EXACT as Python
+  // Monoclinic
   if (['M', 'm', 'Monoclinic', 'monoclinic', 'MONOCLINIC'].includes(latticeType)) {
-    // Python uses beta angle
     const t1 = (h ** 2) / (a ** 2)
     const t2 = ((k ** 2) * (sinBeta ** 2)) / (b ** 2)
     const t3 = (l ** 2) / (c ** 2)
@@ -94,9 +120,9 @@ export function calculateDhkl(latticeType, h, k, l, a, b, c, alpha, beta, gamma)
     return 1 / dhkl
   }
   
-  // Triclinic - EXACT as Python
+  // Triclinic
   if (['Tri', 'tri', 'Triclinic', 'triclinic', 'TRICLINIC'].includes(latticeType)) {
-    const nume = 1 - (cosAlpha ** 2) - (cosBeta ** 2) - (cosGamma ** 2) + 
+    const numerator = 1 - (cosAlpha ** 2) - (cosBeta ** 2) - (cosGamma ** 2) + 
                  (2 * cosAlpha * cosBeta * cosGamma)
     const t1 = ((h ** 2) / (a ** 2)) * (sinAlpha ** 2)
     const t2 = ((k ** 2) / (b ** 2)) * (sinBeta ** 2)

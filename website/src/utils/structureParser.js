@@ -1,6 +1,28 @@
-// Structure File Parser - matching Python Load_structure_info.py
-// Parses WIEN2K structure files (.struct format)
+/**
+ * Structure File Parser
+ * 
+ * Parses WIEN2K structure files (.struct format) to extract
+ * crystal structure information including lattice parameters,
+ * atom positions, and symmetry data.
+ * Implementation matches Python Load_structure_info.py.
+ * 
+ * @module structureParser
+ */
 
+/**
+ * Parses a WIEN2K structure file content.
+ * 
+ * @param {string} fileContent - The raw content of the .struct file
+ * @returns {Object} Parsed structure data containing:
+ *   - materialName: Name of the material
+ *   - latticeType: Crystal system type
+ *   - inequivalentAtoms: Number of inequivalent atom types
+ *   - latticeParameterAngleList: [a, b, c, alpha, beta, gamma] in nm and degrees
+ *   - multiplicityList: Multiplicity for each atom type
+ *   - atomNameList: Names of each atom type
+ *   - atomZList: Atomic numbers
+ *   - xCoordinateList, yCoordinateList, zCoordinateList: Fractional coordinates
+ */
 export function parseWIEN2KStructure(fileContent) {
   const lines = fileContent.split('\n')
   
@@ -113,7 +135,12 @@ export function parseWIEN2KStructure(fileContent) {
   }
 }
 
-// Validate structure data
+/**
+ * Validates parsed structure data for completeness and correctness.
+ * 
+ * @param {Object} data - Parsed structure data from parseWIEN2KStructure
+ * @returns {Array<string>} Array of error messages (empty if valid)
+ */
 export function validateStructureData(data) {
   const errors = []
   

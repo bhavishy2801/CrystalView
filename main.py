@@ -1,12 +1,13 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-EMCD GUI - Main Entry Point
-============================
-Electron Microscopy Circular Dichroism GUI Application
+CrystalView - Main Entry Point
+================================
+Electron Microscopy Circular Dichroism (EMCD) GUI Application.
 
-This is the main entry point for the EMCD GUI application.
-Run this file to start the application.
+Run this file to launch the desktop application::
+
+    python main.py
 
 Author: Devendra Singh Negi, Uppsala University, Sweden
 """
@@ -14,28 +15,23 @@ Author: Devendra Singh Negi, Uppsala University, Sweden
 import os
 import sys
 
-# Setup the project root path
+# ---------------------------------------------------------------------------
+# Ensure project root is importable
+# ---------------------------------------------------------------------------
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
-
-# Add project root to Python path for proper imports
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
-# Import the main GUI module
-from EMCD_GUI_beta import Create_Main_Dialog
+from EMCD_GUI_beta import CreateMainDialog
 import wx
 
 
 def main():
-    """Main function to start the EMCD GUI application."""
+    """Create and run the wxPython application."""
     app = wx.App()
-    
-    # Create the main dialog
-    main_dialog = Create_Main_Dialog()
-    main_dialog.Create_Menu_On_StatusBar()
-    main_dialog.Show()
-    
-    # Start the main event loop
+    dialog = CreateMainDialog()
+    dialog.create_statusbar_menu()
+    dialog.Show()
     app.MainLoop()
 
 
