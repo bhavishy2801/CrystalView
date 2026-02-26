@@ -186,6 +186,15 @@ body {
   transition: all 0.2s;
 }
 
+.btn-secondary {
+  background: var(--secondary);
+  color: var(--text-light);
+}
+
+.btn-secondary:hover {
+  background: #475569;
+}
+
 .btn-primary {
   background: var(--primary);
   color: var(--text-light);

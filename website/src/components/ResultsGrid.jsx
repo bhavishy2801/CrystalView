@@ -19,15 +19,36 @@ function ResultsGrid({ results, structureData, onOpenPlot }) {
     }
   }
 
-  const handleSave = () => {
+  const handleSave = async () => {
     const csv = exportToCSV(sortedResults, results.materialTitle, results.noThickness)
     const blob = new Blob([csv], { type: 'text/csv' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `${results.materialTitle || 'results'}_g_optimization.csv`
-    a.click()
-    URL.revokeObjectURL(url)
+    const defaultName = `${results.materialTitle || 'results'}_g_optimization.csv`
+
+    // Use File System Access API (Chromium / Electron) for "Save As" dialog
+    if (window.showSaveFilePicker) {
+      try {
+        const handle = await window.showSaveFilePicker({
+          suggestedName: defaultName,
+          types: [{
+            description: 'CSV Files',
+            accept: { 'text/csv': ['.csv'] }
+          }]
+        })
+        const writable = await handle.createWritable()
+        await writable.write(blob)
+        await writable.close()
+      } catch (err) {
+        if (err.name !== 'AbortError') console.error('Save failed:', err)
+      }
+    } else {
+      // Fallback for browsers without File System Access API
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = defaultName
+      a.click()
+      URL.revokeObjectURL(url)
+    }
   }
 
   const { maxPSFData } = results
