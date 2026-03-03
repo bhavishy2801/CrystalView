@@ -21,7 +21,7 @@ function WelcomeScreen({ onOpenCalculations }) {
         <div className="feature">
           <div className="feature-icon">📊</div>
           <h3>Results Analysis</h3>
-          <p>View Fourier components, extinction distances, and partial structure factors</p>
+          <p>Visualize graphs, extinction distances, and partial structure factors</p>
         </div>
         <div className="feature">
           <div className="feature-icon">💾</div>

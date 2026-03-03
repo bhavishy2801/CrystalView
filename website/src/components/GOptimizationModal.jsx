@@ -222,7 +222,7 @@ function GOptimizationModal({ onClose, structureData, setStructureData, setResul
   }
 
   return (
-    <div style={{ maxWidth: '900px', margin: '0 auto', padding: '2rem' }}>
+    <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '2rem', minHeight: '100vh' }}>
 
       {/* Steps indicator */}
       <div style={{ margin: '1.5rem 0', display: 'flex', gap: '10px' }}>
@@ -274,7 +274,7 @@ function GOptimizationModal({ onClose, structureData, setStructureData, setResul
             onClick={() => setCurrentStep(prev => prev + 1)}
             disabled={!canGoNext()}
           >
-            Next →
+            Next
           </button>
         )}
 

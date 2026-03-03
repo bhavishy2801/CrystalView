@@ -34,9 +34,12 @@ body {
 }
 
 html,
-body,
-#root {
+body {
   height: 100%;
+}
+
+#root {
+  min-height: 100%;
 }
 
 body {
@@ -47,7 +50,7 @@ body {
 .app-container {
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  min-height: 100vh;
 }
 
 /* Header */
@@ -77,6 +80,8 @@ body {
 .main-content {
   display: flex;
   flex: 1;
+  align-items: flex-start;
+  /* prevents vertical stretch lock */
 }
 
 /* Sidebar */
@@ -114,13 +119,14 @@ body {
 .split-container {
   display: flex;
   flex: 1;
+  align-items: flex-start;
 }
 
 .left-panel {
   width: 280px;
   background: var(--bg-white);
   border-right: 1px solid var(--border);
-  overflow-y: auto;
+  overflow: visible;
   transition: width 0.3s;
 }
 
@@ -132,7 +138,7 @@ body {
 .right-panel {
   flex: 1;
   background: var(--bg-white);
-  overflow-y: auto;
+  overflow: visible;
   padding: 1.5rem;
 }
 
@@ -705,4 +711,12 @@ body {
 .modal-body::-webkit-scrollbar {
   display: none;
   /* Chrome, Safari */
+}
+
+.step2-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: stretch;
+  /* ensures top alignment */
 }
