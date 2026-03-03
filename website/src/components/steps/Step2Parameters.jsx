@@ -1,7 +1,7 @@
 import React from 'react'
 
 const latticeChoices = [
-  'Cubic', 'Tetragonal', 'Hexagonal', 'Orthorhombic', 
+  'Cubic', 'Tetragonal', 'Hexagonal', 'Orthorhombic',
   'Rhombhohedral', 'Monoclinic', 'Triclinic'
 ]
 
@@ -118,15 +118,16 @@ function Step2Parameters({ formData, onChange }) {
       {/* Acceleration Voltage */}
       <div className="form-group">
         <label className="form-label">Acceleration Voltage (kV)</label>
-        <select
-          className="form-select"
+        <input
+          type="number"
+          className="form-control"
+          min="1"
+          step="1"
           value={formData.accelVoltage}
-          onChange={(e) => onChange('accelVoltage', parseInt(e.target.value))}
-        >
-          {voltageChoices.map(v => (
-            <option key={v} value={v}>{v} kV</option>
-          ))}
-        </select>
+          onChange={(e) =>
+            onChange('accelVoltage', Math.max(1, parseInt(e.target.value) || 1))
+          }
+        />
       </div>
 
       {/* G Vector Range */}
@@ -139,7 +140,7 @@ function Step2Parameters({ formData, onChange }) {
             onChange={(e) => onChange('hRange', parseInt(e.target.value))}
           >
             {gVectorRange.map(v => (
-              <option key={v} value={v}>h: {v}</option>
+              <option key={v} value={v}>{v}</option>
             ))}
           </select>
           <select
@@ -148,7 +149,7 @@ function Step2Parameters({ formData, onChange }) {
             onChange={(e) => onChange('kRange', parseInt(e.target.value))}
           >
             {gVectorRange.map(v => (
-              <option key={v} value={v}>k: {v}</option>
+              <option key={v} value={v}>{v}</option>
             ))}
           </select>
           <select
@@ -157,7 +158,7 @@ function Step2Parameters({ formData, onChange }) {
             onChange={(e) => onChange('lRange', parseInt(e.target.value))}
           >
             {gVectorRange.map(v => (
-              <option key={v} value={v}>l: {v}</option>
+              <option key={v} value={v}>{v}</option>
             ))}
           </select>
         </div>

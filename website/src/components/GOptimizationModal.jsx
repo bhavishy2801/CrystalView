@@ -9,7 +9,7 @@ import Step4Coordinates from './steps/Step4Coordinates'
 function GOptimizationModal({ onClose, structureData, setStructureData, setResults }) {
   const [currentStep, setCurrentStep] = useState(1)
   const [isCalculating, setIsCalculating] = useState(false)
-  
+
   // Form state
   const [formData, setFormData] = useState({
     materialTitle: '',
@@ -37,9 +37,9 @@ function GOptimizationModal({ onClose, structureData, setStructureData, setResul
       try {
         const content = e.target.result
         const parsed = parseWIEN2KStructure(content)
-        
+
         setStructureData(parsed)
-        
+
         // Update form with parsed data
         setFormData(prev => ({
           ...prev,
@@ -59,7 +59,7 @@ function GOptimizationModal({ onClose, structureData, setStructureData, setResul
             coordinates: []
           }))
         }))
-        
+
         // Build initial coordinates
         let coordIndex = 0
         const updatedAtoms = parsed.atomNameList.map((name, atomIdx) => {
@@ -83,7 +83,7 @@ function GOptimizationModal({ onClose, structureData, setStructureData, setResul
             coordinates: coords
           }
         })
-        
+
         setFormData(prev => ({ ...prev, atoms: updatedAtoms }))
         setCurrentStep(2)
       } catch (error) {
@@ -103,7 +103,7 @@ function GOptimizationModal({ onClose, structureData, setStructureData, setResul
     setFormData(prev => {
       const newAtoms = [...prev.atoms]
       newAtoms[atomIndex] = { ...newAtoms[atomIndex], [field]: value }
-      
+
       // If multiplicity changed, update coordinates
       if (field === 'multiplicity') {
         const newMult = parseInt(value) || 1
@@ -118,7 +118,7 @@ function GOptimizationModal({ onClose, structureData, setStructureData, setResul
           newAtoms[atomIndex].coordinates = currentCoords.slice(0, newMult)
         }
       }
-      
+
       return { ...prev, atoms: newAtoms }
     })
   }
@@ -137,7 +137,7 @@ function GOptimizationModal({ onClose, structureData, setStructureData, setResul
   // Perform calculation
   const handleCalculate = () => {
     setIsCalculating(true)
-    
+
     setTimeout(() => {
       try {
         const result = performGOptimization({
@@ -156,16 +156,16 @@ function GOptimizationModal({ onClose, structureData, setStructureData, setResul
           noThickness: formData.noThickness,
           atoms: formData.atoms
         })
-        
+
         setResults({
           ...result,
           materialTitle: formData.materialTitle,
           noThickness: formData.noThickness
         })
-        
+
         setIsCalculating(false)
         onClose()
-        
+
         // Show optimization result
         const { maxPSFData } = result
         alert(
@@ -187,23 +187,23 @@ function GOptimizationModal({ onClose, structureData, setStructureData, setResul
         return <Step1FileUpload onFileUpload={handleFileUpload} />
       case 2:
         return (
-          <Step2Parameters 
-            formData={formData} 
-            onChange={handleParamChange} 
+          <Step2Parameters
+            formData={formData}
+            onChange={handleParamChange}
           />
         )
       case 3:
         return (
-          <Step3AtomConfig 
-            atoms={formData.atoms} 
-            onAtomChange={handleAtomChange} 
+          <Step3AtomConfig
+            atoms={formData.atoms}
+            onAtomChange={handleAtomChange}
           />
         )
       case 4:
         return (
-          <Step4Coordinates 
-            atoms={formData.atoms} 
-            onCoordChange={handleCoordChange} 
+          <Step4Coordinates
+            atoms={formData.atoms}
+            onCoordChange={handleCoordChange}
           />
         )
       default:
@@ -228,12 +228,12 @@ function GOptimizationModal({ onClose, structureData, setStructureData, setResul
           <h3>⚡ G Optimization</h3>
           <button className="modal-close" onClick={onClose}>&times;</button>
         </div>
-        
+
         <div className="modal-body">
           {/* Steps indicator */}
           <div className="steps">
             {[1, 2, 3, 4].map(step => (
-              <div 
+              <div
                 key={step}
                 className={`step ${currentStep === step ? 'active' : ''} ${currentStep > step ? 'completed' : ''}`}
               >
@@ -241,7 +241,7 @@ function GOptimizationModal({ onClose, structureData, setStructureData, setResul
               </div>
             ))}
           </div>
-          
+
           {isCalculating ? (
             <div className="loading">
               <div className="spinner"></div>
@@ -251,10 +251,10 @@ function GOptimizationModal({ onClose, structureData, setStructureData, setResul
             renderStep()
           )}
         </div>
-        
+
         <div className="modal-footer">
           {currentStep > 1 && (
-            <button 
+            <button
               className="btn btn-secondary"
               onClick={() => setCurrentStep(prev => prev - 1)}
               style={{ background: '#64748b', color: 'white' }}
@@ -262,13 +262,13 @@ function GOptimizationModal({ onClose, structureData, setStructureData, setResul
               ← Back
             </button>
           )}
-          
+
           <button className="btn btn-error" onClick={onClose}>
             ✕ Exit
           </button>
-          
+
           {currentStep < 4 && currentStep > 1 && (
-            <button 
+            <button
               className="btn btn-success"
               onClick={() => setCurrentStep(prev => prev + 1)}
               disabled={!canGoNext()}
@@ -276,9 +276,9 @@ function GOptimizationModal({ onClose, structureData, setStructureData, setResul
               Next →
             </button>
           )}
-          
+
           {currentStep === 4 && (
-            <button 
+            <button
               className="btn btn-success"
               onClick={handleCalculate}
             >
