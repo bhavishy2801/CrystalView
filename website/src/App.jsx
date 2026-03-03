@@ -14,23 +14,24 @@ function App() {
   return (
     <div className="app-container">
       <Header />
+
       <div className="main-content">
-        <MainContent
-          structureData={structureData}
-          results={results}
-          onOpenCalculations={() => setShowGOptModal(true)}
-          onOpenPlot={() => setShowPlot(true)}
-        />
+        {showGOptModal ? (
+          <GOptimizationModal
+            onClose={() => setShowGOptModal(false)}
+            structureData={structureData}
+            setStructureData={setStructureData}
+            setResults={setResults}
+          />
+        ) : (
+          <MainContent
+            structureData={structureData}
+            results={results}
+            onOpenCalculations={() => setShowGOptModal(true)}
+            onOpenPlot={() => setShowPlot(true)}
+          />
+        )}
       </div>
-      
-      {showGOptModal && (
-        <GOptimizationModal
-          onClose={() => setShowGOptModal(false)}
-          structureData={structureData}
-          setStructureData={setStructureData}
-          setResults={setResults}
-        />
-      )}
 
       {showPlot && (
         <PlotModal
@@ -38,7 +39,6 @@ function App() {
           onClose={() => setShowPlot(false)}
         />
       )}
-
     </div>
   )
 }

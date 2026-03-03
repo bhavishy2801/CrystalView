@@ -1,12 +1,12 @@
 import React from 'react'
 
-function WelcomeScreen({onOpenCalculations}) {
+function WelcomeScreen({ onOpenCalculations }) {
   return (
     <div className="welcome-screen">
       <h2>
         Electron Microscopy Circular Dichroism - G Optimization Calculator
       </h2>
-      
+
       <div className="features">
         <div className="feature">
           <div className="feature-icon">📁</div>
@@ -35,7 +35,7 @@ function WelcomeScreen({onOpenCalculations}) {
           className="btn btn-accent btn-lg w-auto"
           onClick={onOpenCalculations}
         >
-          🔬 CALCULATE
+          CALCULATE
         </button>
       </div>
     </div>

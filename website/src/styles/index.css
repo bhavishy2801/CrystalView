@@ -19,6 +19,7 @@
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }
 
+
 * {
   margin: 0;
   padding: 0;
@@ -32,11 +33,21 @@ body {
   line-height: 1.6;
 }
 
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
 /* Layout */
 .app-container {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  height: 100vh;
 }
 
 /* Header */
@@ -538,7 +549,7 @@ body {
 }
 
 .results-summary h3 {
-  font-size: 1.25rem;
+  font-size: 1.7rem;
   margin-bottom: 1rem;
 }
 
@@ -553,12 +564,12 @@ body {
 }
 
 .stat-value {
-  font-size: 1.5rem;
+  font-size: 2rem;
   font-weight: 700;
 }
 
 .stat-label {
-  font-size: 0.75rem;
+  font-size: 1.2rem;
   opacity: 0.9;
 }
 
@@ -668,4 +679,30 @@ body {
   background-size: 0.8rem;
 
   padding-right: 2rem;
+}
+
+.features {
+  text-align: center;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  font-size: 1.2rem;
+  margin: 2rem;
+}
+
+/* Hide scrollbar but keep scroll functionality */
+.right-panel,
+.left-panel,
+.modal-body {
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE/Edge */
+}
+
+.right-panel::-webkit-scrollbar,
+.left-panel::-webkit-scrollbar,
+.modal-body::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari */
 }

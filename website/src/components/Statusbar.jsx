@@ -5,7 +5,7 @@ function Statusbar({ onOpenCalculations }) {
         className="btn btn-accent btn-lg w-auto"
         onClick={onOpenCalculations}
       >
-        🔬 CALCULATE
+        CALCULATE
       </button>
     </div>
   )

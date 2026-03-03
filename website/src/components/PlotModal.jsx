@@ -263,7 +263,7 @@ function PlotModal({ results, onClose }) {
             className="btn btn-secondary"
             onClick={() => setPhase("input")}
           >
-            ← Back
+            Back
           </button>
           <button className="btn btn-success" onClick={handleSaveGraph}>
             💾 Save Graph

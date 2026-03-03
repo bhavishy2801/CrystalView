@@ -33,7 +33,7 @@ function ResultsGrid({ results, structureData, onOpenPlot }) {
     <div>
       {/* Results Summary */}
       <div className="results-summary">
-        <h3>⚡ G-Optimization Results: {results.materialTitle}</h3>
+        <h3>G-Optimization Results: {results.materialTitle}</h3>
         <div className="stats">
           <div className="stat-item">
             <div className="stat-value">({maxPSFData.h}, {maxPSFData.k}, {maxPSFData.l})</div>
@@ -57,16 +57,16 @@ function ResultsGrid({ results, structureData, onOpenPlot }) {
       {/* Action Buttons */}
       <div style={{ marginBottom: '1rem', display: 'flex', gap: '0.5rem' }}>
         <button className="btn btn-success" onClick={handleSave}>
-          💾 Save Data
+          Save Data
         </button>
         <button
           className="btn btn-primary"
           onClick={onOpenPlot}
         >
-          📈 Plot Graph
+          Plot Graph
         </button>
 
-        <span style={{ fontSize: '0.875rem', color: '#64748b', alignSelf: 'center', marginLeft: '1rem' }}>
+        <span style={{ fontSize: '0.9rem', color: '#64748b', alignSelf: 'center', marginLeft: '1rem' }}>
           💡 Click column headers to sort | Optimum thickness = Extinction distance / 2
         </span>
       </div>

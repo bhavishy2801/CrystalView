@@ -222,70 +222,70 @@ function GOptimizationModal({ onClose, structureData, setStructureData, setResul
   }
 
   return (
-    <div className="modal-overlay">
-      <div className="modal" style={{ width: '600px', maxHeight: '80vh' }}>
-        <div className="modal-header">
-          <h3>⚡ G Optimization</h3>
-          <button className="modal-close" onClick={onClose}>&times;</button>
-        </div>
+    <div style={{ maxWidth: '900px', margin: '0 auto', padding: '2rem' }}>
 
-        <div className="modal-body">
-          {/* Steps indicator */}
-          <div className="steps">
-            {[1, 2, 3, 4].map(step => (
-              <div
-                key={step}
-                className={`step ${currentStep === step ? 'active' : ''} ${currentStep > step ? 'completed' : ''}`}
-              >
-                {currentStep > step ? '✓' : step}
-              </div>
-            ))}
+      {/* Steps indicator */}
+      <div style={{ margin: '1.5rem 0', display: 'flex', gap: '10px' }}>
+        {[1, 2, 3, 4].map(step => (
+          <div
+            key={step}
+            style={{
+              width: '35px',
+              height: '35px',
+              borderRadius: '50%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background:
+                currentStep === step
+                  ? '#3b82f6'
+                  : currentStep > step
+                    ? '#16a34a'
+                    : '#cbd5e1',
+              color: 'white'
+            }}
+          >
+            {currentStep > step ? '✓' : step}
           </div>
+        ))}
+      </div>
 
-          {isCalculating ? (
-            <div className="loading">
-              <div className="spinner"></div>
-              <p style={{ marginLeft: '1rem' }}>Calculating...</p>
-            </div>
-          ) : (
-            renderStep()
-          )}
+      {isCalculating ? (
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          <p>Calculating...</p>
         </div>
+      ) : (
+        renderStep()
+      )}
 
-        <div className="modal-footer">
-          {currentStep > 1 && (
-            <button
-              className="btn btn-secondary"
-              onClick={() => setCurrentStep(prev => prev - 1)}
-              style={{ background: '#64748b', color: 'white' }}
-            >
-              ← Back
-            </button>
-          )}
-
-          <button className="btn btn-error" onClick={onClose}>
-            ✕ Exit
+      <div style={{ marginTop: '2rem', display: 'flex', gap: '10px' }}>
+        {currentStep > 1 && (
+          <button
+            className="btn btn-secondary"
+            onClick={() => setCurrentStep(prev => prev - 1)}
+          >
+            Back
           </button>
+        )}
 
-          {currentStep < 4 && currentStep > 1 && (
-            <button
-              className="btn btn-success"
-              onClick={() => setCurrentStep(prev => prev + 1)}
-              disabled={!canGoNext()}
-            >
-              Next →
-            </button>
-          )}
+        {currentStep < 4 && currentStep > 1 && (
+          <button
+            className="btn btn-success"
+            onClick={() => setCurrentStep(prev => prev + 1)}
+            disabled={!canGoNext()}
+          >
+            Next →
+          </button>
+        )}
 
-          {currentStep === 4 && (
-            <button
-              className="btn btn-success"
-              onClick={handleCalculate}
-            >
-              ⚡ Calculate
-            </button>
-          )}
-        </div>
+        {currentStep === 4 && (
+          <button
+            className="btn btn-success"
+            onClick={handleCalculate}
+          >
+            Calculate
+          </button>
+        )}
       </div>
     </div>
   )
