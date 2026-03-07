@@ -7,7 +7,7 @@ function Header() {
         onClick={() => window.location.reload()}
         style={{ cursor: 'pointer' }}
       >
-        <span>🔬</span>
+        {/* <span>🔬</span> */}
         EMCD - Electron Microscopy Circular Dichroism
       </h1>
 

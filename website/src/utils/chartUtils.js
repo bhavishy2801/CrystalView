@@ -27,7 +27,7 @@ export const PLOT_COLORS = [
  * @returns {HTMLCanvasElement} - The rendered canvas element
  */
 export function drawThicknessChart({ data, reflections, width = 1600, height = 1000 }) {
-  const pad = { top: 60, right: 40, bottom: 80, left: 90 }
+  const pad = { top: 60, right: 40, bottom: 80, left: 120 }
   const plotW = width - pad.left - pad.right
   const plotH = height - pad.top - pad.bottom
 
@@ -46,7 +46,7 @@ export function drawThicknessChart({ data, reflections, width = 1600, height = 1
   let yMin = 0
   let yMax = 0
   const keys = reflections.map(g => `(${g.h},${g.k},${g.l})`)
-  
+
   data.forEach(pt => {
     keys.forEach(key => {
       const v = pt[key]
@@ -93,10 +93,10 @@ export function drawThicknessChart({ data, reflections, width = 1600, height = 1
 function drawGrid(ctx, pad, plotW, plotH) {
   ctx.strokeStyle = "#e0e0e0"
   ctx.lineWidth = 1
-  
+
   const numGridX = 10
   const numGridY = 8
-  
+
   for (let i = 0; i <= numGridX; i++) {
     const x = pad.left + (plotW / numGridX) * i
     ctx.beginPath()
@@ -104,7 +104,7 @@ function drawGrid(ctx, pad, plotW, plotH) {
     ctx.lineTo(x, pad.top + plotH)
     ctx.stroke()
   }
-  
+
   for (let i = 0; i <= numGridY; i++) {
     const y = pad.top + (plotH / numGridY) * i
     ctx.beginPath()
@@ -126,7 +126,7 @@ function drawAxisLabels(ctx, pad, plotW, plotH, xMin, xMax, yMin, yMax, toX, toY
   ctx.fillStyle = "#333333"
   ctx.font = "22px sans-serif"
   ctx.textAlign = "center"
-  
+
   for (let i = 0; i <= numGridX; i++) {
     const val = xMin + (xMax - xMin) / numGridX * i
     const x = toX(val)
@@ -148,7 +148,7 @@ function drawAxisLabels(ctx, pad, plotW, plotH, xMin, xMax, yMin, yMax, toX, toY
   ctx.fillText("Thickness (nm)", pad.left + plotW / 2, canvasH - 10)
 
   ctx.save()
-  ctx.translate(22, pad.top + plotH / 2)
+  ctx.translate(30, pad.top + plotH / 2)
   ctx.rotate(-Math.PI / 2)
   ctx.fillText("Thickness Fn × SF", 0, 0)
   ctx.restore()
@@ -162,11 +162,11 @@ function drawDataLines(ctx, data, reflections, toX, toY) {
   reflections.forEach((g, idx) => {
     const key = `(${g.h},${g.k},${g.l})`
     const color = PLOT_COLORS[idx % PLOT_COLORS.length]
-    
+
     ctx.strokeStyle = color
     ctx.lineWidth = 2.5
     ctx.beginPath()
-    
+
     data.forEach((pt, i) => {
       const x = toX(pt.thickness)
       const y = toY(pt[key])
@@ -176,7 +176,7 @@ function drawDataLines(ctx, data, reflections, toX, toY) {
         ctx.lineTo(x, y)
       }
     })
-    
+
     ctx.stroke()
   })
 }

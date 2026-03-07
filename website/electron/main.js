@@ -24,22 +24,7 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
-  // Minimal menu with Edit role so keyboard input works in text/number fields
-  const menu = Menu.buildFromTemplate([
-    {
-      label: "Edit",
-      submenu: [
-        { role: "undo" },
-        { role: "redo" },
-        { type: "separator" },
-        { role: "cut" },
-        { role: "copy" },
-        { role: "paste" },
-        { role: "selectAll" }
-      ]
-    }
-  ]);
-  Menu.setApplicationMenu(menu);
+  Menu.setApplicationMenu(null);   // removes menu bar
   createWindow();
 });
 

@@ -129,7 +129,7 @@ function PlotModal({ results, onClose }) {
           style={{ width: "480px", maxWidth: "95%" }}
         >
           <div className="modal-header">
-            <h3>📈 Plot Configuration</h3>
+            <h3>Plot Configuration</h3>
             <button className="modal-close" onClick={onClose}>
               ✕
             </button>
@@ -203,20 +203,20 @@ function PlotModal({ results, onClose }) {
       <div
         className="modal"
         style={{
-          width: "1000px",
-          maxWidth: "95%",
-          height: "650px"
+          width: "1200px",
+          maxWidth: "98%",
+          height: "950px"
         }}
       >
         <div className="modal-header">
-          <h3>📈 Thickness Dependence Plot</h3>
+          <h3>Thickness Dependence Plot</h3>
           <button className="modal-close" onClick={onClose}>
             ✕
           </button>
         </div>
 
         <div className="modal-body" style={{ height: "100%", padding: "1rem" }}>
-          <ResponsiveContainer width="100%" height="88%">
+          <ResponsiveContainer width="100%" height="98%">
             <LineChart data={data}>
               <CartesianGrid strokeDasharray="3 3" />
 
@@ -240,6 +240,8 @@ function PlotModal({ results, onClose }) {
 
               <Tooltip />
               <Legend
+                verticalAlign="bottom"
+                align="center"
                 formatter={legendFormatter}
                 wrapperStyle={{ fontSize: "0.75rem" }}
               />
@@ -266,7 +268,7 @@ function PlotModal({ results, onClose }) {
             Back
           </button>
           <button className="btn btn-success" onClick={handleSaveGraph}>
-            💾 Save Graph
+            Save Graph
           </button>
           <button className="btn btn-secondary" onClick={onClose}>
             Close
