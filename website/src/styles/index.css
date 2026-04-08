@@ -90,7 +90,48 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
   box-shadow: var(--shadow);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.header-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.header-nav-btn {
+  min-width: 84px;
+  justify-content: center;
+}
+
+.header-icon-btn {
+  min-width: 52px;
+  width: 52px;
+  height: 42px;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.header-icon-btn span {
+  display: inline-block;
+  font-size: 1.5rem;
+  transform: translateY(-1px);
+}
+
+.header-nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .header h1 {
@@ -99,10 +140,49 @@ body {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header-title {
+  cursor: pointer;
+}
+
+.header-title:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 
 .header h1 span {
   font-size: 1.75rem;
+}
+
+@media (max-width: 900px) {
+  .header {
+    padding: 0.85rem 1rem;
+  }
+
+  .header h1 {
+    font-size: 1.05rem;
+  }
+
+  .header-nav-btn {
+    min-width: 72px;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .header-icon-btn {
+    min-width: 44px;
+    width: 44px;
+    height: 36px;
+    padding: 0;
+  }
+
+  .header-icon-btn span {
+    font-size: 1.3rem;
+  }
 }
 
 /* Main Content */

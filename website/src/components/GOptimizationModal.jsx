@@ -6,29 +6,17 @@ import Step2Parameters from './steps/Step2Parameters'
 import Step3AtomConfig from './steps/Step3AtomConfig'
 import Step4Coordinates from './steps/Step4Coordinates'
 
-function GOptimizationModal({ onClose, structureData, setStructureData, setResults }) {
-  const [currentStep, setCurrentStep] = useState(1)
+function GOptimizationModal({
+  onClose,
+  structureData,
+  setStructureData,
+  currentStep,
+  setCurrentStep,
+  formData,
+  setFormData,
+  onCalculationComplete
+}) {
   const [isCalculating, setIsCalculating] = useState(false)
-
-  // Form state
-  const [formData, setFormData] = useState({
-    materialTitle: '',
-    latticeType: 'Cubic',
-    latticeA: 0.5,
-    latticeB: 0.5,
-    latticeC: 0.5,
-    alpha: 90,
-    beta: 90,
-    gamma: 90,
-    inequivAtoms: 1,
-    accelVoltage: 200,
-    hRange: 3,
-    kRange: 3,
-    lRange: 3,
-    materialThickness: 0,
-    noThickness: true,
-    atoms: []
-  })
 
   // Handle file upload
   const handleFileUpload = useCallback((file) => {
@@ -165,12 +153,14 @@ function GOptimizationModal({ onClose, structureData, setStructureData, setResul
           return a.SF - b.SF
         })
 
-        setResults({
+        const finalResults = {
           ...result,
           results: defaultSortedResults,
           materialTitle: formData.materialTitle,
           noThickness: formData.noThickness
-        })
+        }
+
+        onCalculationComplete(finalResults)
 
         setIsCalculating(false)
         onClose()
