@@ -8,6 +8,15 @@ function ResultsGrid({ results, structureData, onOpenPlot }) {
 
   const sortedResults = useMemo(() => {
     if (!sortColumn) return results.results
+    // SF column: SF===0 rows are always pinned to the bottom; the rest sort by value
+    if (sortColumn === 'SF') {
+      return [...results.results].sort((a, b) => {
+        if (a.SF === 0 && b.SF === 0) return 0
+        if (a.SF === 0) return 1
+        if (b.SF === 0) return -1
+        return sortAscending ? a.SF - b.SF : b.SF - a.SF
+      })
+    }
     return sortResults(results.results, sortColumn, sortAscending)
   }, [results.results, sortColumn, sortAscending])
 
