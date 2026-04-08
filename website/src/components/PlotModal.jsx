@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from "react"
+import React, { useState, useMemo, useCallback, useEffect, useRef } from "react"
 import {
   LineChart,
   Line,
@@ -17,6 +17,7 @@ function PlotModal({ results, onClose }) {
   const [thicknessMax, setThicknessMax] = useState("")
   const [numPoints, setNumPoints] = useState("")
   const [errorMsg, setErrorMsg] = useState("")
+  const thicknessInputRef = useRef(null)
 
   if (!results || !results.results) return null
 
@@ -40,6 +41,96 @@ function PlotModal({ results, onClose }) {
     }
     return unique
   }, [sortedByExtDist])
+
+  useEffect(() => {
+    if (phase !== "input") return
+
+    const focusTimer = window.setTimeout(() => {
+      thicknessInputRef.current?.focus()
+    }, 0)
+
+    return () => window.clearTimeout(focusTimer)
+  }, [phase])
+
+  const handleThicknessChange = (event) => {
+    const nextValue = event.target.value.replace(/[^0-9.]/g, "")
+    const decimalParts = nextValue.split(".")
+    const normalizedValue =
+      decimalParts.length <= 2
+        ? nextValue
+        : `${decimalParts[0]}.${decimalParts.slice(1).join("")}`
+
+    setThicknessMax(normalizedValue)
+  }
+
+  const handleNumPointsChange = (event) => {
+    setNumPoints(event.target.value.replace(/\D/g, ""))
+  }
+
+  const updateNumericValueFromKeyboard = (event, currentValue, setValue, { allowDecimal = false } = {}) => {
+    const { key, ctrlKey, metaKey } = event
+
+    if (ctrlKey || metaKey) return
+    if (key === "Tab" || key === "Enter" || key.startsWith("Arrow")) return
+
+    if (key === "Backspace") {
+      event.preventDefault()
+      setValue(currentValue.slice(0, -1))
+      return
+    }
+
+    if (key === "Delete") {
+      event.preventDefault()
+      setValue("")
+      return
+    }
+
+    if (allowDecimal && key === ".") {
+      if (currentValue.includes(".")) {
+        event.preventDefault()
+        return
+      }
+
+      event.preventDefault()
+      setValue(currentValue ? `${currentValue}.` : "0.")
+      return
+    }
+
+    if (/^\d$/.test(key)) {
+      event.preventDefault()
+      setValue(`${currentValue}${key}`)
+      return
+    }
+
+    if (key.length === 1) {
+      event.preventDefault()
+    }
+  }
+
+  const handleThicknessKeyDown = (event) => {
+    updateNumericValueFromKeyboard(event, thicknessMax, setThicknessMax, { allowDecimal: true })
+  }
+
+  const handleNumPointsKeyDown = (event) => {
+    updateNumericValueFromKeyboard(event, numPoints, setNumPoints)
+  }
+
+  const handleThicknessPaste = (event) => {
+    event.preventDefault()
+    const pastedValue = event.clipboardData.getData("text").replace(/[^0-9.]/g, "")
+    const decimalParts = pastedValue.split(".")
+    const normalizedValue =
+      decimalParts.length <= 2
+        ? pastedValue
+        : `${decimalParts[0]}.${decimalParts.slice(1).join("")}`
+
+    setThicknessMax(normalizedValue)
+  }
+
+  const handleNumPointsPaste = (event) => {
+    event.preventDefault()
+    setNumPoints(event.clipboardData.getData("text").replace(/\D/g, ""))
+  }
 
   const handlePlot = () => {
     setErrorMsg("")
@@ -95,6 +186,42 @@ function PlotModal({ results, onClose }) {
     })
   }, [phase, selectedReflections, c, tMax])
 
+  // Auto-place the legend in the chart quadrant with the least data density.
+  // Divides the plot into 4 quadrants (left/right × top/bottom) and picks the emptiest.
+  const legendPosition = useMemo(() => {
+    if (phase !== "plot" || !data.length || !selectedReflections.length) {
+      return { verticalAlign: "bottom", align: "center" }
+    }
+    const keys = selectedReflections.map(g => `(${g.h},${g.k},${g.l})`)
+    const halfIdx = Math.floor(data.length / 2)
+
+    // Find Y max to define top/bottom halves
+    let yMax = 0
+    data.forEach(pt => keys.forEach(key => {
+      const v = pt[key]
+      if (v !== undefined && v > yMax) yMax = v
+    }))
+    const yMid = yMax / 2
+
+    // Accumulate absolute values in each of 4 quadrants
+    const sums = { tl: 0, tr: 0, bl: 0, br: 0 }
+    data.forEach((pt, i) => {
+      const side = i >= halfIdx ? "r" : "l"
+      keys.forEach(key => {
+        const v = pt[key] ?? 0
+        const tier = v >= yMid ? "t" : "b"
+        sums[tier + side] += Math.abs(v)
+      })
+    })
+
+    // Pick the quadrant with the smallest sum (least data)
+    const best = Object.entries(sums).reduce((a, b) => a[1] <= b[1] ? a : b)[0]
+    return {
+      verticalAlign: best[0] === "t" ? "top" : "bottom",
+      align: best[1] === "r" ? "right" : "left",
+    }
+  }, [data, selectedReflections, phase])
+
   // Custom legend formatter to show vector, extinction distance, and SF
   const legendFormatter = (value) => {
     const g = selectedReflections.find(r => `(${r.h},${r.k},${r.l})` === value)
@@ -142,12 +269,15 @@ function PlotModal({ results, onClose }) {
                 Lower bound is 0. Enter the upper limit of the thickness range.
               </p>
               <input
-                type="number"
+                type="text"
+                ref={thicknessInputRef}
                 className="form-control"
                 value={thicknessMax}
-                onChange={e => setThicknessMax(e.target.value)}
+                onChange={handleThicknessChange}
+                onKeyDown={handleThicknessKeyDown}
+                onPaste={handleThicknessPaste}
                 placeholder="e.g. 200"
-                min="1"
+                autoFocus
               />
             </div>
 
@@ -159,13 +289,13 @@ function PlotModal({ results, onClose }) {
                 Available unique values: <strong>{uniqueExtValues.length}</strong>
               </p>
               <input
-                type="number"
+                type="text"
                 className="form-control"
                 value={numPoints}
-                onChange={e => setNumPoints(e.target.value)}
+                onChange={handleNumPointsChange}
+                onKeyDown={handleNumPointsKeyDown}
+                onPaste={handleNumPointsPaste}
                 placeholder={`1 – ${uniqueExtValues.length}`}
-                min="1"
-                max={uniqueExtValues.length}
               />
             </div>
 
@@ -240,8 +370,8 @@ function PlotModal({ results, onClose }) {
 
               <Tooltip />
               <Legend
-                verticalAlign="bottom"
-                align="center"
+                verticalAlign={legendPosition.verticalAlign}
+                align={legendPosition.align}
                 formatter={legendFormatter}
                 wrapperStyle={{ fontSize: "0.75rem" }}
               />

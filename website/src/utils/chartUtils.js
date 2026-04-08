@@ -80,10 +80,36 @@ export function drawThicknessChart({ data, reflections, width = 1600, height = 1
   // Draw data lines
   drawDataLines(ctx, data, reflections, toX, toY)
 
+  // Choose the plot quadrant with the least data density for the legend
+  const bestCorner = findBestLegendCorner(data, keys, yMax)
+
   // Draw legend
-  drawLegend(ctx, reflections, pad, plotW)
+  drawLegend(ctx, reflections, pad, plotW, plotH, bestCorner)
 
   return canvas
+}
+
+/**
+ * Determines which of the four chart quadrants (tl/tr/bl/br) contains the
+ * least data, so the legend can be placed there with minimal overlap.
+ * @private
+ */
+function findBestLegendCorner(data, keys, yMax) {
+  const halfIdx = Math.floor(data.length / 2)
+  const yMid = yMax / 2
+  const sums = { tl: 0, tr: 0, bl: 0, br: 0 }
+
+  data.forEach((pt, i) => {
+    const side = i >= halfIdx ? "r" : "l"
+    keys.forEach(key => {
+      const v = pt[key] ?? 0
+      const tier = v >= yMid ? "t" : "b"
+      sums[tier + side] += Math.abs(v)
+    })
+  })
+
+  // Return the key whose quadrant has the smallest accumulated value
+  return Object.entries(sums).reduce((a, b) => a[1] <= b[1] ? a : b)[0]
 }
 
 /**
@@ -182,15 +208,32 @@ function drawDataLines(ctx, data, reflections, toX, toY) {
 }
 
 /**
- * Draws the legend box
+ * Draws the legend box in the specified corner of the plot area.
+ * @param {string} [corner='tr'] - One of 'tl', 'tr', 'bl', 'br'
  * @private
  */
-function drawLegend(ctx, reflections, pad, plotW) {
-  const legendX = pad.left + plotW - 20
-  const legendY = pad.top + 20
+function drawLegend(ctx, reflections, pad, plotW, plotH, corner = 'tr') {
   const lineH = 28
   const legendW = 420
   const legendH = reflections.length * lineH + 16
+  const margin = 20
+
+  // legendX is the RIGHT edge of the legend box; legendY is the TOP edge
+  let legendX, legendY
+
+  if (corner === 'tr') {
+    legendX = pad.left + plotW - margin
+    legendY = pad.top + margin
+  } else if (corner === 'tl') {
+    legendX = pad.left + margin + legendW
+    legendY = pad.top + margin
+  } else if (corner === 'br') {
+    legendX = pad.left + plotW - margin
+    legendY = pad.top + plotH - legendH - margin
+  } else { // bl
+    legendX = pad.left + margin + legendW
+    legendY = pad.top + plotH - legendH - margin
+  }
 
   // Legend background
   ctx.fillStyle = "rgba(255,255,255,0.92)"

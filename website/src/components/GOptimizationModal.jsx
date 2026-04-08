@@ -157,8 +157,17 @@ function GOptimizationModal({ onClose, structureData, setStructureData, setResul
           atoms: formData.atoms
         })
 
+        // Default sort: SF > 0 ascending, SF === 0 rows at the bottom
+        const defaultSortedResults = [...result.results].sort((a, b) => {
+          if (a.SF === 0 && b.SF === 0) return 0
+          if (a.SF === 0) return 1
+          if (b.SF === 0) return -1
+          return a.SF - b.SF
+        })
+
         setResults({
           ...result,
+          results: defaultSortedResults,
           materialTitle: formData.materialTitle,
           noThickness: formData.noThickness
         })
