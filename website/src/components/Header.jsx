@@ -42,7 +42,7 @@ function Header({ onHome, onBack, canGoBack }) {
           aria-label="Go to home"
           title="Go to home"
         >
-          EMCD - Electron Microscopy Circular Dichroism
+          EMCD - Electron Magnetic Circular Dichroism
         </h1>
       </div>
 

@@ -67,14 +67,6 @@ function Step1FileUpload({ onFileUpload }) {
         accept=".struct"
         onChange={handleFileChange}
       />
-
-      <div style={{ marginTop: '1.5rem', padding: '1rem', background: '#f1f5f9', borderRadius: '8px' }}>
-        <h5 style={{ fontSize: '1rem', marginBottom: '0.5rem' }}>Example Structure Files:</h5>
-        <ul style={{ fontSize: '1rem', color: '#64748b', paddingLeft: '1.25rem', margin: 0 }}>
-          <li>BaFe12O19.struct (Barium Ferrite)</li>
-          <li>FeGe.struct (Iron Germanide)</li>
-        </ul>
-      </div>
     </div>
   )
 }

@@ -1,33 +1,48 @@
 import React from 'react'
 
+const features = [
+  {
+    icon: '📁',
+    title: 'Load Structure Files',
+    description: 'Upload WIEN2K structure files (.struct) to analyze crystal structures',
+  },
+  {
+    icon: '⚡',
+    title: 'G Optimization',
+    description: 'Calculate optimized G(hkl) vectors for EMCD experimentation',
+  },
+  {
+    icon: '📊',
+    title: 'Results Analysis',
+    description: 'Visualize graphs, extinction distances, and partial structure factors',
+  },
+  {
+    icon: '💾',
+    title: 'Export Data',
+    description: 'Save your calculation results for further analysis',
+  },
+]
+
 function WelcomeScreen({ onOpenCalculations }) {
   return (
     <div className="welcome-screen">
       <h2>
-        Electron Microscopy Circular Dichroism - G Optimization Calculator
+        Electron Magnetic Circular Dichroism - G Optimization Calculator
       </h2>
 
       <div className="features">
-        <div className="feature">
-          <div className="feature-icon">📁</div>
-          <h3>Load Structure Files</h3>
-          <p>Upload WIEN2K structure files (.struct) to analyze crystal structures</p>
-        </div>
-        <div className="feature">
-          <div className="feature-icon">⚡</div>
-          <h3>G Optimization</h3>
-          <p>Calculate optimized G(hkl) vectors for EMCD experimentation</p>
-        </div>
-        <div className="feature">
-          <div className="feature-icon">📊</div>
-          <h3>Results Analysis</h3>
-          <p>Visualize graphs, extinction distances, and partial structure factors</p>
-        </div>
-        <div className="feature">
-          <div className="feature-icon">💾</div>
-          <h3>Export Data</h3>
-          <p>Save your calculation results for further analysis</p>
-        </div>
+        {features.map((feature, index) => (
+          <React.Fragment key={feature.title}>
+            <div className="feature">
+              <div className="feature-icon">{feature.icon}</div>
+              <h3>{feature.title}</h3>
+              <p>{feature.description}</p>
+            </div>
+            {index < features.length - 1 && (
+              <div className="feature-arrow" aria-hidden="true">→</div>
+            )}
+          </React.Fragment>
+        ))}
       </div>
 
       <div className="flex justify-center">
