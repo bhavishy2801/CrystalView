@@ -168,34 +168,6 @@ function Step2Parameters({ formData, onChange }) {
               </select>
             </div>
           </div>
-
-          {/* Material Thickness */}
-          <div className="form-group">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <div style={{ flex: 1 }}>
-                <label className="form-label">Material Thickness (nm)</label>
-                <input
-                  type="number"
-                  className="form-control"
-                  value={formData.materialThickness}
-                  step="0.1"
-                  disabled={formData.noThickness}
-                  onChange={(e) => onChange('materialThickness', e.target.value)}
-                />
-              </div>
-              <div className="form-check" style={{ marginTop: '1.5rem' }}>
-                <input
-                  type="checkbox"
-                  id="noThickness"
-                  checked={formData.noThickness}
-                  onChange={(e) => onChange('noThickness', e.target.checked)}
-                />
-                <label htmlFor="noThickness" style={{ marginLeft: '0.5rem', fontSize: '0.875rem' }}>
-                  Not Known
-                </label>
-              </div>
-            </div>
-          </div>
         </div>
 
       </div>
